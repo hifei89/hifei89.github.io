@@ -1,0 +1,39 @@
+:root,
+:root[data-theme='classic'][data-color-mode='light'] {
+  color-scheme: light;
+
+  --font-sans: 'Manrope Variable', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --font-display: var(--font-sans);
+
+  --color-page: #e8edf1;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f7f9fb;
+  --color-text: #203040;
+  --color-text-strong: #142333;
+  --color-text-muted: #516173;
+  --color-text-subtle: #66788a;
+  --color-border: #d6e0e8;
+  --color-divider: #e4eaf0;
+  --color-accent: #9b5a2c;
+  --color-accent-strong: #7c421c;
+  --color-link: #285a7a;
+  --color-link-hover: #173f5b;
+  --color-focus: #0b65c2;
+  --color-selection-bg: #f4dcc2;
+  --color-selection-text: #1b2b39;
+
+  --color-header-bg: #233345;
+  --color-header-text: #f6f2e9;
+  --color-header-muted: #c6d0da;
+  --color-header-accent: #f0b66a;
+  --color-header-line: rgb(255 255 255 / 18%);
+  --color-focus-on-dark: #ffd08a;
+
+  --tag-bg: #edf1f4;
+  --tag-text: #2a3c4e;
+  --tag-border: #ced8e1;
+  --tag-text-quiet: #43566a;
+  --timeline-line: #c3d0dc;
+
+  --shadow-sheet: 0 2px 4px rgb(18 35 51 / 6%), 0 28px 55px -30px rgb(18 35 51 / 38%);
+}

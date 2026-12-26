@@ -7,7 +7,8 @@ describe('App', () => {
     const wrapper = mount(App)
 
     expect(wrapper.findAll('h1')).toHaveLength(1)
-    expect(wrapper.get('h1').text()).toBe('沈飞宏')
+    expect(wrapper.get('h1').text()).toContain('沈飞宏')
+    expect(wrapper.get('h1').text()).toContain('Andre Shen')
     expect(wrapper.text()).toContain('Python 高级开发 / AI 应用工程')
   })
 })

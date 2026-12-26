@@ -1,0 +1,61 @@
+import { expect, test } from '@playwright/test'
+
+const viewports = [320, 390, 768, 1440]
+
+for (const width of viewports) {
+  test(`classic resume renders without horizontal overflow at ${width}px`, async ({ page }) => {
+    const errors: string[] = []
+    page.on('console', (message) => {
+      if (message.type() === 'error') {
+        errors.push(message.text())
+      }
+    })
+    page.on('pageerror', (error) => errors.push(error.message))
+    await page.setViewportSize({ width, height: 900 })
+
+    await page.goto('/')
+
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('沈飞宏')
+    await expect(page.getByRole('heading', { name: '职业概述', level: 2 })).toBeVisible()
+    await expect(page.getByRole('heading', { name: '工作经历', level: 2 })).toBeVisible()
+    await expect(page.getByRole('heading', { name: '教育背景', level: 2 })).toBeVisible()
+    await expect(page.getByRole('heading', { name: '专业能力', level: 2 })).toBeVisible()
+    await expect(page.getByRole('heading', { name: '语言能力', level: 2 })).toBeVisible()
+    await expect(page.getByRole('heading', { name: '兴趣与关注', level: 2 })).toBeVisible()
+    await expect(page.getByText('2015.05')).toBeVisible()
+    await expect(page.getByText('2020.08').first()).toBeVisible()
+
+    const sizes = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth,
+    }))
+    expect(sizes.content).toBeLessThanOrEqual(sizes.viewport)
+    expect(errors).toEqual([])
+  })
+}
+
+test('profile image has descriptive alternative text', async ({ page }) => {
+  await page.goto('/')
+
+  await expect(page.getByRole('img', { name: '沈飞宏的职业照' })).toBeVisible()
+})
+
+test('keyboard focus reaches links with a visible outline', async ({ page }) => {
+  await page.goto('/')
+
+  await page.keyboard.press('Tab')
+
+  const focused = await page.evaluate(() => {
+    const element = document.activeElement
+    return {
+      tag: element?.tagName,
+      text: element?.textContent?.trim(),
+      outline: element ? getComputedStyle(element).outlineStyle : 'none',
+    }
+  })
+
+  expect(focused.tag).toBe('A')
+  expect(focused.text).toContain('GitHub')
+  expect(focused.outline).not.toBe('none')
+})

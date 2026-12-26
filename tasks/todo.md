@@ -71,15 +71,15 @@ Plan: `tasks/plan.md`
 **Description:** Build the first complete readable slice: load the public content, render a shared semantic resume structure, and present it through the Classic layout with its initial light tokens. Add Playwright smoke coverage for the real page. Sensitivity features and theme switching are not included yet.
 
 **Acceptance criteria:**
-- [ ] All public sections from `content/resume.json` render in a clear hierarchy with one `<h1>` and sensible landmarks/headings.
-- [ ] Classic desktop and mobile layouts are readable, no horizontal overflow at 320–430px and 768/1440px.
-- [ ] No raw HTML injection is used for content; there are no console errors.
-- [ ] Basic keyboard focus and semantic list/heading structure are checked.
+- [x] All public sections from `content/resume.json` render in a clear hierarchy with one `<h1>` and sensible landmarks/headings.
+- [x] Classic desktop and mobile layouts are readable, no horizontal overflow at 320–430px and 768/1440px.
+- [x] No raw HTML injection is used for content; there are no console errors.
+- [x] Basic keyboard focus and semantic list/heading structure are checked.
 
 **Verification:**
-- [ ] `pnpm typecheck`, `pnpm test`, `pnpm build`
-- [ ] `pnpm test:e2e -- tests/e2e/classic.spec.ts`
-- [ ] Manual browser check at 320/390/768/1440
+- [x] `pnpm typecheck`, `pnpm test`, `pnpm build`
+- [x] `pnpm test:e2e -- tests/e2e/classic.spec.ts`
+- [x] Manual browser check at 320/390/768/1440
 
 **Dependencies:** Task 3
 
@@ -89,10 +89,10 @@ Plan: `tasks/plan.md`
 
 ## Checkpoint: After Tasks 1–4
 
-- [ ] Install, lint, unit tests, typecheck and build pass.
-- [ ] Classic public resume renders real content with no console errors.
-- [ ] Responsive smoke tests pass at 320, 390, 768 and 1440px.
-- [ ] Review the rendered Classic page before proceeding.
+- [x] Install, lint, unit tests, typecheck and build pass.
+- [x] Classic public resume renders real content with no console errors.
+- [x] Responsive smoke tests pass at 320, 390, 768 and 1440px.
+- [x] Review the rendered Classic page before proceeding.
 
 ## Task 5: 实现主题/偏好纯逻辑与单元测试
 
