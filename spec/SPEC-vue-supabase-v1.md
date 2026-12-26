@@ -1,8 +1,10 @@
 # Spec: 简历站升级为 Vue 静态前端 + Supabase 数据层 — V1
 
-Status: Approved — 2026-12-26
+Status: Implemented — 2026-12-26 (local verification complete; owner-side remote deployment pending)
 Date: 2026-12-26
 Repository: `hifei89/hifei89.github.io`
+
+Implementation evidence and remaining owner-side steps are recorded in `tasks/todo.md` (Task 16).
 
 ## 1. Objective
 

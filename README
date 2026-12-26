@@ -11,7 +11,7 @@
 - 敏感字段支持按字段配置 `show / mask / hide`，过滤与打码只在服务端完成；前端打码不作为保密手段。
 - V1 只有公开阅读与外观切换；在线编辑、管理员登录与 GitHub 写入留到 V2。
 
-完整决定见 [V1 规格](spec/SPEC-vue-supabase-v1.md)，安全说明见 [SECURITY](docs/SECURITY.md)。
+完整决定见 [V1 规格](spec/SPEC-vue-supabase-v1.md)，安全说明见 [SECURITY](docs/SECURITY.md)。背后的两项关键架构决定记录在 [ADR-001](docs/decisions/ADR-001-public-site-and-supabase-trust-boundary.md) 与 [ADR-002](docs/decisions/ADR-002-theme-registry-and-tokens.md)。
 
 ## 本地开发
 

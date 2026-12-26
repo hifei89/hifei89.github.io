@@ -331,15 +331,15 @@ Plan: `tasks/plan.md`
 **Description:** After new UI, themes and security tests pass, remove obsolete Pillar CSS/SCSS, unused Bootstrap JS/tests/maps, old profile2 image and unused configuration files. Update documentation for content editing, settings, sensitive data entry, Supabase local/deploy, tests, and known V2 boundary.
 
 **Acceptance criteria:**
-- [ ] No active reference to removed assets; only required files remain in publishable tree.
-- [ ] README is accurate for Vue/Supabase architecture and contains no real secrets or sensitive values.
-- [ ] Spec status history reflects implementation without changing approved V2 scope.
-- [ ] Git diff shows only intentional cleanup/docs changes.
+- [x] No active reference to removed assets; only required files remain in publishable tree.
+- [x] README is accurate for Vue/Supabase architecture and contains no real secrets or sensitive values.
+- [x] Spec status history reflects implementation without changing approved V2 scope.
+- [x] Git diff shows only intentional cleanup/docs changes.
 
 **Verification:**
-- [ ] `pnpm build`, `pnpm test`, `pnpm test:e2e`, `pnpm scan:dist`
-- [ ] `git grep` for removed asset references
-- [ ] Manual check of README commands
+- [x] `pnpm build`, `pnpm test`, `pnpm test:e2e`, `pnpm scan:dist`
+- [x] `git grep` for removed asset references
+- [x] Manual check of README commands
 
 **Dependencies:** Task 14
 

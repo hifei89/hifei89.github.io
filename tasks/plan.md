@@ -70,7 +70,7 @@ Source spec: `spec/SPEC-vue-supabase-v1.md`
 ### Phase 5 — 部署、清理与完成
 
 - [x] Task 14: 添加 GitHub Actions Pages 部署工作流与环境文档
-- [ ] Task 15: 清理旧模板资产并完善 README/运维说明
+- [x] Task 15: 清理旧模板资产并完善 README/运维说明
 - [ ] Task 16: 执行最终验证矩阵、记录未完成的外部配置并关闭 V1
 
 ### Checkpoint E — Complete
