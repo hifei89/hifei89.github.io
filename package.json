@@ -17,7 +17,8 @@
     "validate:content": "node scripts/validate-content.ts",
     "test:e2e": "playwright test",
     "test:supabase:settings": "node scripts/test-site-settings-rls.ts",
-    "test:supabase:sensitive": "node scripts/test-sensitive-rls.ts"
+    "test:supabase:sensitive": "node scripts/test-sensitive-rls.ts",
+    "test:supabase:function": "node scripts/test-public-sensitive-function.ts"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "6.0.0",

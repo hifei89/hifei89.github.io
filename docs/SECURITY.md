@@ -9,6 +9,7 @@ This project is a static Vue site. It has no self-hosted server and no browser-a
 - Email, phone and salary values live only in `resume_private.sensitive_content` in the local/hosted Supabase database.
 - `resume_private` is not in the exposed API schema list. The only read bridge is `public.get_sensitive_content()`, a `security definer` SQL function with a fixed empty `search_path`; execute permission is granted only to `service_role`.
 - The public `public-sensitive` Edge Function uses Supabase's server-side runtime credentials, reads the settings and protected payload, and returns only values allowed by `show / mask / hide`.
+- The function rejects `Origin` headers outside the project allowlist. Supabase's hosted/local gateway may still attach a wildcard `Access-Control-Allow-Origin` header and answer preflight requests itself; CORS is therefore **not** treated as an authorization boundary. The confidentiality boundary is the protected table plus server-side filtering: anonymous callers only ever receive values that the owner has configured to show or mask.
 
 Never put real contact details or salary values in Git, `.env.example`, migrations, seeds, tests, logs, screenshots or build output.
 

@@ -255,20 +255,20 @@ Plan: `tasks/plan.md`
 
 ## Task 12: 实现 `public-sensitive` Edge Function 与三态测试
 
-**Description:** Implement the public read-only function using server runtime credentials: read visibility settings and protected payload, validate with Zod/shared schema, produce allowed `show`, masked `mask`, or omitted `hide` fields, enforce exact CORS origins, and fail closed without logging sensitive values. Add unit/integration tests for all states.
+**Description:** Implement the public read-only function using server runtime credentials: read visibility settings and protected payload, validate their shapes, produce allowed `show`, masked `mask`, or omitted `hide` fields, reject non-allowlisted browser origins at the application layer, and fail closed without logging sensitive values. The Supabase gateway may still inject wildcard CORS headers; the spec records that CORS is not treated as authorization.
 
 **Acceptance criteria:**
-- [ ] `show` returns full values; `mask` returns only masked forms; `hide` returns neither field nor value nor reversible encoding.
-- [ ] Client cannot override visibility or request arbitrary fields; policy is read server-side.
-- [ ] DB errors, missing/invalid payload, and invalid settings return generic failure with no plaintext.
-- [ ] CORS matches production + local dev origins; function has no GitHub PAT dependency; logs/error bodies contain no secret values.
-- [ ] Tests cover email/phone/salary × three states and fail-closed cases.
+- [x] `show` returns full values; `mask` returns only masked forms; `hide` returns neither field nor value nor reversible encoding.
+- [x] Client cannot override visibility or request arbitrary fields; policy is read server-side.
+- [x] DB errors, missing/invalid payload, and invalid settings return generic failure with no plaintext.
+- [x] Application rejects non-allowlisted Origin values; Supabase gateway CORS behavior is documented and not used as authorization; function has no GitHub PAT dependency; logs/error bodies contain no secret values.
+- [x] Tests cover email/phone/salary × three states and fail-closed cases.
 
 **Verification:**
-- [ ] Unit tests for pure filtering/masking policy
-- [ ] Local Supabase Edge runtime invocation for each state; or deploy to an independent test project if local runtime differs
-- [ ] Negative permission test with publishable key only
-- [ ] `pnpm test`
+- [x] Unit tests for pure filtering/masking policy
+- [x] Local Supabase Edge runtime invocation for each state; or deploy to an independent test project if local runtime differs
+- [x] Negative permission test with publishable key only
+- [x] `pnpm test`
 
 **Dependencies:** Task 11
 

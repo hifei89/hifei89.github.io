@@ -58,7 +58,7 @@ Source spec: `spec/SPEC-vue-supabase-v1.md`
 ### Phase 4 — 受保护敏感数据
 
 - [x] Task 11: 建立受保护的敏感数据 schema/表与权限
-- [ ] Task 12: 实现 `public-sensitive` Edge Function 与三态测试
+- [x] Task 12: 实现 `public-sensitive` Edge Function 与三态测试
 - [ ] Task 13: 前端接入联系人/薪资展示，完成 show/mask/hide 与失败关闭验证
 
 ### Checkpoint D — 敏感信息边界成立
