@@ -30,13 +30,13 @@ Plan: `tasks/plan.md`
 **Description:** Add a minimal ESLint setup suitable for Vue + TypeScript, Vitest with one meaningful smoke test, and package scripts used by the rest of the plan. Avoid a large lint plugin matrix.
 
 **Acceptance criteria:**
-- [ ] `pnpm lint` checks `.ts` and `.vue` files and passes.
-- [ ] `pnpm test` runs Vitest in non-watch mode with at least one passing test.
-- [ ] Scripts for `validate:content`, `test:e2e`, `scan:dist` are either implemented or fail clearly until their tasks add them; they are not silently no-ops.
+- [x] `pnpm lint` checks `.ts` and `.vue` files and passes.
+- [x] `pnpm test` runs Vitest in non-watch mode with at least one passing test.
+- [x] Scripts for `validate:content`, `test:e2e`, `scan:dist` are either implemented or fail clearly until their tasks add them; they are not silently no-ops.
 
 **Verification:**
-- [ ] `pnpm lint`
-- [ ] `pnpm test`
+- [x] `pnpm lint`
+- [x] `pnpm test`
 
 **Dependencies:** Task 1
 

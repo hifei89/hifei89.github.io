@@ -5,9 +5,13 @@ const headline = 'Python 高级开发 / AI 应用工程'
 
 <template>
   <main class="shell">
-    <p class="eyebrow">个人简历</p>
+    <p class="eyebrow">
+      个人简历
+    </p>
     <h1>{{ name }}</h1>
-    <p class="headline">{{ headline }}</p>
+    <p class="headline">
+      {{ headline }}
+    </p>
   </main>
 </template>
 
