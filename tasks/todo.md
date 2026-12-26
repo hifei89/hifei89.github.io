@@ -318,7 +318,7 @@ Plan: `tasks/plan.md`
 **Verification:**
 - [x] `pnpm build`, `pnpm validate:content`, `pnpm test`, `pnpm test:e2e`, `pnpm scan:dist`
 - [x] Workflow syntax check (`actionlint` if available) or GitHub Actions parse
-- [ ] Live/preview smoke if credentials/permissions allow; otherwise explicitly mark unverified
+- [x] Live/preview smoke — production run 51897974519 succeeded; live URL verified with the new bundle on 2026-12-26
 
 **Dependencies:** Task 13
 
@@ -363,7 +363,7 @@ Plan: `tasks/plan.md`
 - [x] `pnpm test:e2e` — 89 tests passed
 - [x] `pnpm build`, `pnpm scan:dist` — passed; scan also rejected an injected forbidden canary
 - [x] Local Supabase RLS/Edge tests — settings RLS, sensitive RLS, Edge Function integration all passed after clean `db reset`
-- [ ] Production/preview smoke — pending owner: branch is local (`feature/vue-supabase-v1`), remote `main` still points at `8b8c2af`; owner must configure real Supabase project/Actions variables and merge/deploy using `README`
+- [x] Production/preview smoke — PR #1 merged (`b01158a`); run 51897974519 deployed successfully; live page verified against production Supabase settings and themes on 2026-12-26; synthetic sensitive fixture removed afterward. Real sensitive values are still for the owner to enter.
 
 **Dependencies:** Task 15
 

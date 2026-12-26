@@ -1,10 +1,10 @@
 # Spec: 简历站升级为 Vue 静态前端 + Supabase 数据层 — V1
 
-Status: Implemented — 2026-12-26 (local verification complete; owner-side remote deployment pending)
+Status: Deployed — 2026-12-26 (production URL verified; real sensitive values remain for the owner to enter)
 Date: 2026-12-26
 Repository: `hifei89/hifei89.github.io`
 
-Implementation evidence and remaining owner-side steps are recorded in `tasks/todo.md` (Task 16).
+Implementation and production deployment evidence are recorded in `tasks/todo.md` (Task 16).
 
 ## 1. Objective
 
@@ -410,11 +410,11 @@ export interface ThemeDefinition {
 
 ## 14. V1 Verification Record — 2026-12-26
 
-All checks below were run on branch `feature/vue-supabase-v1` before the final documentation-only commit.
+All local checks below were run on branch `feature/vue-supabase-v1`; production checks were run after PR #1 was merged to `main`.
 
 | Success criterion | Result | Evidence |
 |---|---|---|
-| 1. HTTPS static site / GitHub Actions / no server | Implemented; online deployment pending owner | `.github/workflows/deploy.yml`, local build, frozen install. Remote `main` is still the legacy commit; no branch push or owner credentials/variables were available in this session. |
+| 1. HTTPS static site / GitHub Actions / no server | Verified in production | PR #1 merged to `main` as `b01158a`; workflow run https://github.com/hifei89/hifei89.github.io/actions/runs/51897974519 completed successfully (Quality gates + Deploy GitHub Pages). `https://hifei89.github.io/` served the new bundle and production settings. |
 | 2. Public text from `content/resume.json`; old assets gone | Verified | `pnpm validate:content`; legacy `static/` and duplicate root favicon removed; no remaining references. |
 | 3. Supabase settings public-read / anon-write denied / no rebuild | Verified locally | `pnpm test:supabase:settings`: anon and authenticated read, all writes blocked; a real local settings update changed the browser theme on reload without rebuilding. |
 | 4. Three themes × two modes, accessible and responsive | Verified | 89 Playwright tests passed, including 36 viewport combinations (3 themes × 2 modes × 6 widths), 6 public axe scans, 6 additional axe scans with shown sensitive fields, keyboard Enter/Space and 200% text-size checks. |
@@ -424,4 +424,6 @@ All checks below were run on branch `feature/vue-supabase-v1` before the final d
 | 8. Quality commands pass; no real keys | Verified | `pnpm install --frozen-lockfile`, `validate:content`, `lint`, `typecheck`, `test` (54 tests), `build`, `scan:dist`, `pnpm audit --audit-level high` (no high/critical; 3 moderate reported), and all three local Supabase integration scripts passed. |
 | 9. V2 boundary remains closed | Verified | Only the public read-only `public-sensitive` function exists; no admin UI, auth flow or repository write path was added. |
 
-Remote owner-side prerequisites (not performed here): push the branch and merge to `main`; create the real Supabase project, run `supabase db push`, deploy `public-sensitive` with `--no-verify-jwt`, enter real sensitive values through the dashboard, set GitHub Actions variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`, and set Pages source to GitHub Actions. The exact commands are in `README`.
+Production deployment completed: migrations applied to Supabase project `civykmbfghlzkqervkhk`; `public-sensitive` deployed with JWT verification disabled; GitHub Actions variables and Pages source configured; synthetic remote `show / mask / hide` checks passed and the synthetic row/settings were cleaned up; live browser checks confirmed Supabase default theme/mode application, theme switching, persistence, no horizontal overflow, and empty sensitive sections while the protected table is empty.
+
+Remaining owner-side step: insert real email, phone and salary values into `resume_private.sensitive_content` through the Supabase dashboard using the template in `docs/SECURITY.md`. Until that is done, `public-sensitive` deliberately returns `503 unavailable` and the page shows no contact or compensation fields.
