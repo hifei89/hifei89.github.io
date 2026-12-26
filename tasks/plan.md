@@ -22,7 +22,7 @@ Source spec: `spec/SPEC-vue-supabase-v1.md`
 
 - [x] Task 1: 搭建 Vue 3 + Vite + TypeScript 构建基线
 - [x] Task 2: 加入 lint、格式与单元测试基线
-- [ ] Task 3: 迁移并优化公开简历内容，建立 Zod 校验
+- [x] Task 3: 迁移并优化公开简历内容，建立 Zod 校验
 - [ ] Task 4: 实现经典主题与共享简历组件
 
 ### Checkpoint A — 首个可用页面

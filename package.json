@@ -13,10 +13,12 @@
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
-    "test": "vitest run"
+    "test": "vitest run",
+    "validate:content": "node scripts/validate-content.ts"
   },
   "dependencies": {
-    "vue": "3.5.48"
+    "vue": "3.5.48",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

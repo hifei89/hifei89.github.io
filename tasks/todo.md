@@ -49,16 +49,16 @@ Plan: `tasks/plan.md`
 **Description:** Move the public resume content out of the legacy HTML into `content/resume.json`, restructure it for the three themes, and rewrite it around Python senior development / AI application work without inventing facts. Remove email, phone, and salary values entirely. Add a Zod schema and validation script, plus tests for invalid content. Confirm the conflicting Inspur Cloud end date with the owner before finalizing that field.
 
 **Acceptance criteria:**
-- [ ] `content/resume.json` holds all public resume sections and stable experience IDs.
-- [ ] No phone number, email address, or salary amount is present in tracked public content.
-- [ ] Visible copy has a clear Python/AI focus, fixes unambiguous wrong links/terminology/copy-paste residue, and does not fabricate facts.
-- [ ] Zod rejects missing fields, invalid dates/URLs, unknown schema version, and duplicate experience IDs.
-- [ ] The real Inspur Cloud date is not guessed; owner-confirmed value is recorded in content or the task remains blocked on that question.
+- [x] `content/resume.json` holds all public resume sections and stable experience IDs.
+- [x] No phone number, email address, or salary amount is present in tracked public content.
+- [x] Visible copy has a clear Python/AI focus, fixes unambiguous wrong links/terminology/copy-paste residue, and does not fabricate facts.
+- [x] Zod rejects missing fields, invalid dates/URLs, unknown schema version, and duplicate experience IDs.
+- [x] The real Inspur Cloud date is not guessed; owner-confirmed value is recorded in content or the task remains blocked on that question.
 
 **Verification:**
-- [ ] `pnpm validate:content`
-- [ ] `pnpm test -- tests/unit/content-schema.test.ts`
-- [ ] Manual content review against the source page and owner confirmation
+- [x] `pnpm validate:content`
+- [x] `pnpm test -- tests/unit/content-schema.test.ts`
+- [x] Manual content review against the source page and owner confirmation
 
 **Dependencies:** Task 1, Task 2
 
