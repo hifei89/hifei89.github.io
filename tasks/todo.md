@@ -8,16 +8,16 @@ Plan: `tasks/plan.md`
 **Description:** In the existing repository root, replace the legacy single-file entry with a minimal Vue 3 + Vite + TypeScript application shell, pin Node/pnpm expectations, and establish build/dev scripts. Preserve all old files until the new UI passes its later cleanup task.
 
 **Acceptance criteria:**
-- [ ] `index.html` loads the Vue entry through Vite; the app mounts without console errors.
-- [ ] TypeScript checking and production build work with strict settings.
-- [ ] `pnpm-lock.yaml` is committed; `.gitignore` excludes dependencies, build output, local env files, and test artifacts.
-- [ ] No secret or real sensitive resume value is added.
+- [x] `index.html` loads the Vue entry through Vite; the app mounts without console errors.
+- [x] TypeScript checking and production build work with strict settings.
+- [x] `pnpm-lock.yaml` is committed; `.gitignore` excludes dependencies, build output, local env files, and test artifacts.
+- [x] No secret or real sensitive resume value is added.
 
 **Verification:**
-- [ ] `pnpm install --frozen-lockfile`
-- [ ] `pnpm typecheck`
-- [ ] `pnpm build`
-- [ ] `pnpm preview` manual load
+- [x] `pnpm install --frozen-lockfile`
+- [x] `pnpm typecheck`
+- [x] `pnpm build`
+- [x] `pnpm preview` manual load
 
 **Dependencies:** None
 

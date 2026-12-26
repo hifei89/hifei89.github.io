@@ -20,7 +20,7 @@ Source spec: `spec/SPEC-vue-supabase-v1.md`
 
 ### Phase 1 — Vue 基础与首个可看的经典阅读版
 
-- [ ] Task 1: 搭建 Vue 3 + Vite + TypeScript 构建基线
+- [x] Task 1: 搭建 Vue 3 + Vite + TypeScript 构建基线
 - [ ] Task 2: 加入 lint、格式与单元测试基线
 - [ ] Task 3: 迁移并优化公开简历内容，建立 Zod 校验
 - [ ] Task 4: 实现经典主题与共享简历组件
@@ -122,4 +122,3 @@ Source spec: `spec/SPEC-vue-supabase-v1.md`
 
 1. **浪潮云（2015.05 开始）经历的结束时间是否应为 2020.08？** 原文为“至今”，并与之后的 2020.08、2022.02、2023.02 三段经历重叠。Task 3 前需确认；不会自行编造。
 2. 真实 Supabase 项目与 GitHub Pages Actions 是否已准备好在 Task 9/14 时使用？若尚未配置，可先完成代码与本地验证，但最终在线验收需站主完成账户侧配置。
-
