@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import type { ResumeContent } from '../../content/resume.schema'
+import CompensationDisplay from '../../components/CompensationDisplay.vue'
+import ContactChannels from '../../components/ContactChannels.vue'
 import ResumeDateRange from '../../components/ResumeDateRange.vue'
 import SkillTagList from '../../components/SkillTagList.vue'
+import type { PublicSensitiveData } from '../../lib/sensitive'
 import './classic.css'
 
 defineProps<{
   resume: ResumeContent
+  sensitive: PublicSensitiveData
 }>()
 
 const portraitUrl = '/images/profile.jpg'
@@ -54,6 +58,10 @@ const portraitUrl = '/images/profile.jpg'
                 {{ item }}
               </li>
             </ul>
+            <ContactChannels
+              class="resume-contacts"
+              :contacts="sensitive.contacts"
+            />
           </div>
 
           <ul
@@ -132,6 +140,10 @@ const portraitUrl = '/images/profile.jpg'
                         >{{ experience.company }}</a>
                         <span v-else>{{ experience.company }}</span>
                       </p>
+                      <CompensationDisplay
+                        class="resume-compensation"
+                        :entry="sensitive.compensation[experience.id]"
+                      />
                     </div>
                     <p class="resume-date">
                       <ResumeDateRange

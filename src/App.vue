@@ -5,6 +5,7 @@ import AppearanceControls from './components/AppearanceControls.vue'
 import { resume } from './content/loadResume'
 import { getBrowserStorage, readColorModePreference, readThemePreference, writeColorModePreference, writeThemePreference } from './lib/preferences'
 import { DEFAULT_SITE_SETTINGS, loadSiteSettings, type SiteSettings } from './lib/settings'
+import { emptyPublicSensitiveData, loadPublicSensitiveData, type PublicSensitiveData } from './lib/sensitive'
 import { createSupabasePublicClient } from './lib/supabase'
 import { resolveAppearance } from './lib/themeResolver'
 import ClassicResume from './themes/classic/ClassicResume.vue'
@@ -20,6 +21,7 @@ const themeComponents: Partial<Record<ThemeId, Component>> = {
 
 const storage = getBrowserStorage()
 const siteSettings = ref<SiteSettings>(DEFAULT_SITE_SETTINGS)
+const sensitive = ref<PublicSensitiveData>(emptyPublicSensitiveData())
 const savedTheme = ref<ThemeId | null>(readThemePreference(storage))
 const savedColorMode = ref<ColorMode | null>(readColorModePreference(storage))
 const appearance = computed(() => resolveAppearance({
@@ -42,6 +44,9 @@ const supabase = createSupabasePublicClient()
 if (supabase) {
   void loadSiteSettings(supabase).then((settings) => {
     siteSettings.value = settings
+  })
+  void loadPublicSensitiveData(supabase).then((data) => {
+    sensitive.value = data
   })
 }
 
@@ -81,6 +86,7 @@ watch(
     <component
       :is="activeThemeComponent"
       :resume="resume"
+      :sensitive="sensitive"
     />
   </div>
 </template>

@@ -107,6 +107,19 @@
   flex: 0 0 auto;
 }
 
+.modern-resume .modern-contacts {
+  margin-top: 1rem;
+  color: var(--color-header-muted);
+}
+
+.modern-resume .modern-contacts a.contact-channel__value {
+  color: var(--color-header-text);
+}
+
+.modern-resume .modern-contacts a.contact-channel__value:hover {
+  color: var(--color-header-accent);
+}
+
 .modern-resume .modern-socials {
   display: flex;
   flex-wrap: wrap;
@@ -258,6 +271,11 @@
 
 .modern-resume .modern-company a {
   color: var(--color-link);
+}
+
+.modern-resume .modern-compensation {
+  display: inline-flex;
+  margin-top: 0.4rem;
 }
 
 .modern-resume .modern-highlights {
@@ -422,6 +440,7 @@
   }
 
   .modern-resume .modern-focus,
+  .modern-resume .modern-contacts,
   .modern-resume .modern-socials {
     justify-content: center;
   }

@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import type { ResumeContent } from '../../content/resume.schema'
+import CompensationDisplay from '../../components/CompensationDisplay.vue'
+import ContactChannels from '../../components/ContactChannels.vue'
 import ResumeDateRange from '../../components/ResumeDateRange.vue'
 import SkillTagList from '../../components/SkillTagList.vue'
+import type { PublicSensitiveData } from '../../lib/sensitive'
 import './modern.css'
 
 defineProps<{
   resume: ResumeContent
+  sensitive: PublicSensitiveData
 }>()
 
 const portraitUrl = '/images/profile.jpg'
@@ -75,6 +79,10 @@ const portraitUrl = '/images/profile.jpg'
             </a>
           </li>
         </ul>
+        <ContactChannels
+          class="modern-contacts"
+          :contacts="sensitive.contacts"
+        />
       </aside>
 
       <main class="modern-main">
@@ -140,6 +148,10 @@ const portraitUrl = '/images/profile.jpg'
                   >{{ experience.company }}</a>
                   <span v-else>{{ experience.company }}</span>
                 </p>
+                <CompensationDisplay
+                  class="modern-compensation"
+                  :entry="sensitive.compensation[experience.id]"
+                />
                 <ul class="modern-highlights">
                   <li
                     v-for="(highlight, index) in experience.highlights"

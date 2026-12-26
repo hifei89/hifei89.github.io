@@ -59,13 +59,13 @@ Source spec: `spec/SPEC-vue-supabase-v1.md`
 
 - [x] Task 11: 建立受保护的敏感数据 schema/表与权限
 - [x] Task 12: 实现 `public-sensitive` Edge Function 与三态测试
-- [ ] Task 13: 前端接入联系人/薪资展示，完成 show/mask/hide 与失败关闭验证
+- [x] Task 13: 前端接入联系人/薪资展示，完成 show/mask/hide 与失败关闭验证
 
 ### Checkpoint D — 敏感信息边界成立
 
-- [ ] 匿名/普通登录角色不能读取受保护表
-- [ ] Edge Function 只输出了配置允许的内容；`mask`/`hide` 下响应和 DOM 无原值
-- [ ] `scan-dist` 通过，公开 bundle 不含真实敏感值和任何服务端密钥
+- [x] 匿名/普通登录角色不能读取受保护表
+- [x] Edge Function 只输出了配置允许的内容；`mask`/`hide` 下响应和 DOM 无原值
+- [x] `scan-dist` 通过，公开 bundle 不含真实敏感值和任何服务端密钥
 
 ### Phase 5 — 部署、清理与完成
 

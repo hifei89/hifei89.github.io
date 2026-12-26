@@ -281,16 +281,16 @@ Plan: `tasks/plan.md`
 **Description:** Add the Edge Function client and render contact channels and salary text in every theme strictly from sanitized function responses. Masked values are never links; hidden fields are absent. Add mocked E2E for all three states/failures and implement `scan-dist`.
 
 **Acceptance criteria:**
-- [ ] In `show`, email/phone links appear and salary is rendered; in `mask`, masked text appears with no original value/attribute; in `hide`, those elements are absent in all themes.
-- [ ] If Edge Function fails/times out/invalid response, public resume still renders and no sensitive placeholder or plaintext is shown.
-- [ ] Public bundle, source maps and page assets contain no real sensitive values or server keys; `scan-dist` fails on injected secret-like patterns/canary.
-- [ ] Works in all 6 theme/mode variants and both mobile/desktop.
+- [x] In `show`, email/phone links appear and salary is rendered; in `mask`, masked text appears with no original value/attribute; in `hide`, those elements are absent in all themes.
+- [x] If Edge Function fails/times out/invalid response, public resume still renders and no sensitive placeholder or plaintext is shown.
+- [x] Public bundle, source maps and page assets contain no real sensitive values or server keys; `scan-dist` fails on injected secret-like patterns/canary.
+- [x] Works in all 6 theme/mode variants and both mobile/desktop.
 
 **Verification:**
-- [ ] `pnpm test -- tests/unit/sensitive-client.test.ts`
-- [ ] `pnpm test:e2e -- tests/e2e/sensitive.spec.ts`
-- [ ] `pnpm scan:dist`
-- [ ] `pnpm build`
+- [x] `pnpm test -- tests/unit/sensitive-client.test.ts`
+- [x] `pnpm test:e2e -- tests/e2e/sensitive.spec.ts`
+- [x] `pnpm scan:dist`
+- [x] `pnpm build`
 
 **Dependencies:** Task 10, Task 12
 
@@ -300,10 +300,10 @@ Plan: `tasks/plan.md`
 
 ## Checkpoint: After Tasks 11–13
 
-- [ ] Sensitive table is unreadable directly with anon/auth keys.
-- [ ] Edge Function three-state outputs are verified; failure is closed.
-- [ ] No original sensitive values in public response/DOM/bundle for mask/hide.
-- [ ] `scan-dist` passes.
+- [x] Sensitive table is unreadable directly with anon/auth keys.
+- [x] Edge Function three-state outputs are verified; failure is closed.
+- [x] No original sensitive values in public response/DOM/bundle for mask/hide.
+- [x] `scan-dist` passes.
 
 ## Task 14: 添加 GitHub Actions Pages 部署工作流与环境文档
 

@@ -17,6 +17,13 @@ test.beforeEach(async ({ page }) => {
       }),
     })
   })
+  await page.route('**/functions/v1/public-sensitive*', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ contacts: {}, compensation: {} }),
+    })
+  })
 })
 
 for (const width of viewports) {

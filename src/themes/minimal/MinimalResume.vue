@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import type { ResumeContent } from '../../content/resume.schema'
+import CompensationDisplay from '../../components/CompensationDisplay.vue'
+import ContactChannels from '../../components/ContactChannels.vue'
 import ResumeDateRange from '../../components/ResumeDateRange.vue'
 import SkillTagList from '../../components/SkillTagList.vue'
+import type { PublicSensitiveData } from '../../lib/sensitive'
 import './minimal.css'
 
 defineProps<{
   resume: ResumeContent
+  sensitive: PublicSensitiveData
 }>()
 
 const portraitUrl = '/images/profile.jpg'
@@ -70,6 +74,10 @@ const portraitUrl = '/images/profile.jpg'
             </a>
           </li>
         </ul>
+        <ContactChannels
+          class="minimal-contacts"
+          :contacts="sensitive.contacts"
+        />
       </header>
 
       <main class="minimal-main">
@@ -131,6 +139,10 @@ const portraitUrl = '/images/profile.jpg'
                   >{{ experience.company }}</a>
                   <span v-else>{{ experience.company }}</span>
                 </p>
+                <CompensationDisplay
+                  class="minimal-compensation"
+                  :entry="sensitive.compensation[experience.id]"
+                />
                 <ul class="minimal-highlights">
                   <li
                     v-for="(highlight, index) in experience.highlights"

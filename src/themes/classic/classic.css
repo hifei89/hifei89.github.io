@@ -109,6 +109,20 @@
   opacity: 0.8;
 }
 
+.classic-resume .resume-contacts {
+  max-width: 100%;
+  margin-top: 0.85rem;
+  color: var(--color-header-muted);
+}
+
+.classic-resume .resume-contacts a.contact-channel__value {
+  color: var(--color-header-text);
+}
+
+.classic-resume .resume-contacts a.contact-channel__value:hover {
+  color: var(--color-header-accent);
+}
+
 .classic-resume .resume-socials {
   display: flex;
   flex-direction: column;
@@ -264,6 +278,11 @@
 
 .classic-resume .resume-company a {
   color: var(--color-link);
+}
+
+.classic-resume .resume-compensation {
+  display: inline-flex;
+  margin-top: 0.35rem;
 }
 
 .classic-resume .resume-date {
