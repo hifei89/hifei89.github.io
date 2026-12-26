@@ -188,15 +188,15 @@ Plan: `tasks/plan.md`
 **Description:** Add pinned Supabase tooling and a migration for `public.site_settings` with constraints, seed initial settings from the approved spec, and RLS policies that allow anonymous/authenticated SELECT only. Prepare local/test setup documentation without real secrets.
 
 **Acceptance criteria:**
-- [ ] Migration applies on a fresh local/test Supabase database.
-- [ ] Seed inserts exactly one settings row with spec defaults: classic/light/all themes/email show/phone mask/salary hide.
-- [ ] `anon` and `authenticated` can SELECT settings, but INSERT/UPDATE/DELETE is denied or affects zero rows.
-- [ ] Migration contains no real personal sensitive data.
+- [x] Migration applies on a fresh local/test Supabase database.
+- [x] Seed inserts exactly one settings row with spec defaults: classic/light/all themes/email show/phone mask/salary hide.
+- [x] `anon` and `authenticated` can SELECT settings, but INSERT/UPDATE/DELETE is denied or affects zero rows.
+- [x] Migration contains no real personal sensitive data.
 
 **Verification:**
-- [ ] Local Supabase start + `pnpm dlx supabase db reset` (pinned CLI)
-- [ ] SQL/API tests using publishable key for read and denied writes
-- [ ] `pnpm validate:content` and existing tests still pass
+- [x] Local Supabase start + `pnpm dlx supabase db reset` (pinned CLI)
+- [x] SQL/API tests using publishable key for read and denied writes
+- [x] `pnpm validate:content` and existing tests still pass
 
 **Dependencies:** Task 1
 

@@ -46,7 +46,7 @@ Source spec: `spec/SPEC-vue-supabase-v1.md`
 
 ### Phase 3 — Supabase 公开设置
 
-- [ ] Task 9: 建立 `site_settings` migration、RLS 与种子
+- [x] Task 9: 建立 `site_settings` migration、RLS 与种子
 - [ ] Task 10: 前端读取 Supabase 设置并完成默认值/回退逻辑
 
 ### Checkpoint C — 设置生效
