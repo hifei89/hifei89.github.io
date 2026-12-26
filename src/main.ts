@@ -1,4 +1,5 @@
 import '@fontsource-variable/manrope'
+import '@fontsource-variable/newsreader'
 import './assets/styles/base.css'
 import './assets/styles/controls.css'
 import './themes/tokens.css'

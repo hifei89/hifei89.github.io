@@ -11,6 +11,9 @@ importers:
       '@fontsource-variable/manrope':
         specifier: 6.0.0
         version: 6.0.0
+      '@fontsource-variable/newsreader':
+        specifier: 6.0.0
+        version: 6.0.0
       vue:
         specifier: 3.5.48
         version: 3.5.48(typescript@6.0.3)
@@ -148,6 +151,9 @@ packages:
 
   '@fontsource-variable/manrope@6.0.0':
     resolution: {integrity: sha512-O4giCPekPifcPoOHtKctNVySRelMBhV90JWQr5hWvU/nwRndJ2vl18owMAxeGh4mn2FY2L4+nEyBKLt2wxm9nQ==}
+
+  '@fontsource-variable/newsreader@6.0.0':
+    resolution: {integrity: sha512-53a46pzbL3PY1V5Rnt/XktWfhitOuTCPwz/4nK8LOdGt5F+D1ttG3a9mA77YkqdTWnjiG6sYWvDFhYzJQTkVYw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -1379,6 +1385,8 @@ snapshots:
   '@exodus/bytes@1.16.0': {}
 
   '@fontsource-variable/manrope@6.0.0': {}
+
+  '@fontsource-variable/newsreader@6.0.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

@@ -161,15 +161,15 @@ Plan: `tasks/plan.md`
 **Description:** Add the Minimal layout and tokens, then run the full theme matrix at the agreed viewports. Fix structural or styling issues inside the owning theme/shared foundation rather than stacking global overrides.
 
 **Acceptance criteria:**
-- [ ] Minimal renders all sections in both modes and is visually distinct from Classic and Modern.
-- [ ] All 3×2 variants pass no-horizontal-overflow checks at 320, 360, 390, 414, 768, 1440px.
-- [ ] axe-core reports no serious/critical violations; manual Tab, Enter/Space and focus checks pass for switchers; large text zoom does not overlap controls.
-- [ ] One theme’s styles do not alter the other themes in screenshots/DOM.
+- [x] Minimal renders all sections in both modes and is visually distinct from Classic and Modern.
+- [x] All 3×2 variants pass no-horizontal-overflow checks at 320, 360, 390, 414, 768, 1440px.
+- [x] axe-core reports no serious/critical violations; manual Tab, Enter/Space and focus checks pass for switchers; large text zoom does not overlap controls.
+- [x] One theme’s styles do not alter the other themes in screenshots/DOM.
 
 **Verification:**
-- [ ] `pnpm test:e2e -- tests/e2e/themes.spec.ts tests/e2e/theme-switching.spec.ts`
-- [ ] `pnpm test`, `pnpm build`
-- [ ] Automated contrast/axe + manual keyboard/visual review
+- [x] `pnpm test:e2e -- tests/e2e/themes.spec.ts tests/e2e/theme-switching.spec.ts`
+- [x] `pnpm test`, `pnpm build`
+- [x] Automated contrast/axe + manual keyboard/visual review
 
 **Dependencies:** Task 7
 
@@ -179,9 +179,9 @@ Plan: `tasks/plan.md`
 
 ## Checkpoint: After Tasks 5–8
 
-- [ ] Three visually distinct themes × two color modes all work.
-- [ ] Switchers are keyboard accessible, persist locally and have visible state.
-- [ ] Cross-viewport overflow and WCAG automated checks pass; manual checks recorded.
+- [x] Three visually distinct themes × two color modes all work.
+- [x] Switchers are keyboard accessible, persist locally and have visible state.
+- [x] Cross-viewport overflow and WCAG automated checks pass; manual checks recorded.
 
 ## Task 9: 建立 `site_settings` migration、RLS 与种子
 

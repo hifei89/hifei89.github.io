@@ -6,12 +6,14 @@ import { resume } from './content/loadResume'
 import { getBrowserStorage, readColorModePreference, readThemePreference, writeColorModePreference, writeThemePreference } from './lib/preferences'
 import { BUILT_IN_APPEARANCE_SETTINGS, normalizeAppearanceSettings, resolveAppearance } from './lib/themeResolver'
 import ClassicResume from './themes/classic/ClassicResume.vue'
+import MinimalResume from './themes/minimal/MinimalResume.vue'
 import ModernResume from './themes/modern/ModernResume.vue'
 import { THEME_DEFINITIONS, THEME_IDS, type ColorMode, type ThemeId } from './themes/registry'
 
 const themeComponents: Partial<Record<ThemeId, Component>> = {
   classic: ClassicResume,
   modern: ModernResume,
+  minimal: MinimalResume,
 }
 
 const implementedThemeIds = THEME_IDS.filter((themeId) => themeComponents[themeId] !== undefined)

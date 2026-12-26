@@ -55,3 +55,29 @@ test('ignores invalid stored appearance values', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'classic')
   await expect(page.locator('html')).toHaveAttribute('data-color-mode', 'light')
 })
+
+test('theme and mode controls activate with Enter and Space', async ({ page }) => {
+  await page.goto('/')
+
+  const root = page.locator('html')
+  const modernButton = page.getByRole('button', { name: '现代' })
+  const minimalButton = page.getByRole('button', { name: '极简' })
+  const darkButton = page.getByRole('button', { name: '深色' })
+  const lightButton = page.getByRole('button', { name: '浅色' })
+
+  await modernButton.focus()
+  await page.keyboard.press('Enter')
+  await expect(root).toHaveAttribute('data-theme', 'modern')
+
+  await minimalButton.focus()
+  await page.keyboard.press('Space')
+  await expect(root).toHaveAttribute('data-theme', 'minimal')
+
+  await darkButton.focus()
+  await page.keyboard.press('Space')
+  await expect(root).toHaveAttribute('data-color-mode', 'dark')
+
+  await lightButton.focus()
+  await page.keyboard.press('Enter')
+  await expect(root).toHaveAttribute('data-color-mode', 'light')
+})
