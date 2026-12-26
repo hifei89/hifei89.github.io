@@ -1,0 +1,516 @@
+.modern-resume {
+  min-height: 100vh;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+.modern-resume .modern-board {
+  display: grid;
+  grid-template-columns: 19.5rem minmax(0, 1fr);
+  width: min(100%, 74rem);
+  margin: 0 auto;
+  overflow: clip;
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sheet);
+}
+
+.modern-resume .modern-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 2.6rem 1.8rem 2.2rem;
+  background: var(--color-header-bg);
+  color: var(--color-header-text);
+}
+
+.modern-resume .modern-portrait {
+  width: 9.25rem;
+  height: 9.25rem;
+  border: 3px solid var(--color-header-line);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 18px 30px -22px rgb(0 0 0 / 75%);
+}
+
+.modern-resume .modern-identity {
+  min-width: 0;
+  margin-top: 1.35rem;
+}
+
+.modern-resume .modern-eyebrow {
+  margin: 0 0 0.55rem;
+  color: var(--color-header-accent);
+  font-size: 0.69rem;
+  font-weight: 750;
+  letter-spacing: 0.15em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.modern-resume .modern-name {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  margin: 0;
+  color: var(--color-header-text);
+  line-height: 1.15;
+}
+
+.modern-resume .modern-name__cn {
+  font-size: clamp(2rem, 3.4vw, 2.65rem);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.modern-resume .modern-name__en {
+  color: var(--color-header-muted);
+  font-size: 0.87rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.modern-resume .modern-headline {
+  margin: 0.8rem 0 0;
+  color: var(--color-header-accent);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.55;
+}
+
+.modern-resume .modern-focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem 0;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  color: var(--color-header-muted);
+  font-size: 0.77rem;
+  line-height: 1.55;
+  list-style: none;
+}
+
+.modern-resume .modern-focus li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.modern-resume .modern-focus li:not(:last-child)::after {
+  width: 3px;
+  height: 3px;
+  margin: 0 0.5rem;
+  border-radius: 50%;
+  background: var(--color-header-accent);
+  content: '';
+  flex: 0 0 auto;
+}
+
+.modern-resume .modern-contacts {
+  margin-top: 1rem;
+  color: var(--color-header-muted);
+}
+
+.modern-resume .modern-contacts a.contact-channel__value {
+  color: var(--color-header-text);
+}
+
+.modern-resume .modern-contacts a.contact-channel__value:hover {
+  color: var(--color-header-accent);
+}
+
+.modern-resume .modern-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.65rem 0 0;
+  padding: 1.15rem 0 0;
+  border-top: 1px solid var(--color-header-line);
+  list-style: none;
+}
+
+.modern-resume .modern-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-height: 2.1rem;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid var(--color-header-line);
+  border-radius: 7px;
+  color: var(--color-header-text);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.modern-resume .modern-socials a:hover {
+  border-color: var(--color-header-accent);
+  color: var(--color-header-accent);
+}
+
+.modern-resume .modern-rail :focus-visible {
+  outline-color: var(--color-focus-on-dark);
+}
+
+.modern-resume .modern-main {
+  min-width: 0;
+  padding: 2.9rem 3rem 2.2rem;
+}
+
+.modern-resume .modern-section + .modern-section {
+  margin-top: 2.9rem;
+}
+
+.modern-resume .modern-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1.3rem;
+  color: var(--color-text-strong);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.modern-resume .modern-section-title__index {
+  color: var(--color-accent-strong);
+  font-size: 0.67rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+.modern-resume .modern-summary {
+  max-width: 50rem;
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.05rem;
+  line-height: 1.88;
+}
+
+.modern-resume .modern-timeline,
+.modern-resume .modern-education {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modern-resume .modern-entry,
+.modern-resume .modern-education__item {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 1.35rem;
+}
+
+.modern-resume .modern-entry + .modern-entry,
+.modern-resume .modern-education__item + .modern-education__item {
+  margin-top: 1.9rem;
+  padding-top: 1.9rem;
+  border-top: 1px solid var(--color-divider);
+}
+
+.modern-resume .modern-entry__meta {
+  min-width: 0;
+  padding-top: 0.18rem;
+}
+
+.modern-resume .modern-date-range,
+.modern-resume .modern-education__years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.33rem;
+  margin: 0;
+  color: var(--color-accent-strong);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.6;
+}
+
+.modern-resume .modern-entry__body {
+  min-width: 0;
+}
+
+.modern-resume .modern-role-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.55rem;
+}
+
+.modern-resume .modern-role {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: 1.08rem;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.modern-resume .modern-current {
+  padding: 0.08rem 0.48rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-accent-strong);
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+
+.modern-resume .modern-company {
+  margin: 0.25rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.modern-resume .modern-company a {
+  color: var(--color-link);
+}
+
+.modern-resume .modern-compensation {
+  display: inline-flex;
+  margin-top: 0.4rem;
+}
+
+.modern-resume .modern-highlights {
+  display: grid;
+  gap: 0.42rem;
+  margin: 0.68rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modern-resume .modern-highlights li {
+  position: relative;
+  padding-left: 1rem;
+  color: var(--color-text);
+  font-size: 0.93rem;
+  line-height: 1.8;
+}
+
+.modern-resume .modern-highlights li::before {
+  position: absolute;
+  top: 0.7em;
+  left: 0.08rem;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  content: '';
+}
+
+.modern-resume .modern-entry__skills {
+  margin-top: 0.8rem;
+}
+
+.modern-resume .modern-education__kind {
+  margin: 0 0 0.15rem;
+  color: var(--color-text-muted);
+  font-size: 0.67rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+}
+
+.modern-resume .modern-education__credential {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.modern-resume .modern-education__institution {
+  margin: 0.2rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.84rem;
+}
+
+.modern-resume .modern-education__details {
+  margin: 0.5rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  line-height: 1.72;
+}
+
+.modern-resume .modern-skills-grid,
+.modern-resume .modern-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.modern-resume .modern-skill-group,
+.modern-resume .modern-meta-grid > div {
+  min-width: 0;
+}
+
+.modern-resume .modern-skill-group__title,
+.modern-resume .modern-meta-title {
+  margin: 0 0 0.52rem;
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.modern-resume .modern-languages {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modern-resume .modern-languages li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 0.75rem;
+}
+
+.modern-resume .modern-language-name {
+  color: var(--color-text);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.modern-resume .modern-language-level {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.modern-resume .modern-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-top: 2.7rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.76rem;
+  font-weight: 550;
+}
+
+.modern-resume .modern-footer p {
+  margin: 0;
+}
+
+.modern-resume .modern-footer a {
+  color: var(--color-link);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.modern-resume .modern-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .modern-resume .modern-board {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 16px;
+  }
+
+  .modern-resume .modern-rail {
+    align-items: center;
+    padding: 2rem 1.5rem 1.6rem;
+    text-align: center;
+  }
+
+  .modern-resume .modern-portrait {
+    width: 6.6rem;
+    height: 6.6rem;
+    border-width: 2px;
+  }
+
+  .modern-resume .modern-identity {
+    margin-top: 0.85rem;
+  }
+
+  .modern-resume .modern-name {
+    align-items: center;
+  }
+
+  .modern-resume .modern-focus,
+  .modern-resume .modern-contacts,
+  .modern-resume .modern-socials {
+    justify-content: center;
+  }
+
+  .modern-resume .modern-socials {
+    margin-top: 1.15rem;
+    padding-top: 0.95rem;
+  }
+
+  .modern-resume .modern-main {
+    padding: 2.2rem 2.25rem 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .modern-resume {
+    padding: 0 0 2.5rem;
+  }
+
+  .modern-resume .modern-board {
+    width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .modern-resume .modern-rail {
+    padding: 1.75rem 1.5rem 1.35rem;
+  }
+
+  .modern-resume .modern-name__cn {
+    font-size: 2rem;
+  }
+
+  .modern-resume .modern-main {
+    padding: 1.9rem 1.5rem 1.6rem;
+  }
+
+  .modern-resume .modern-entry,
+  .modern-resume .modern-education__item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .modern-resume .modern-entry__meta {
+    padding-top: 0;
+  }
+
+  .modern-resume .modern-entry + .modern-entry,
+  .modern-resume .modern-education__item + .modern-education__item {
+    margin-top: 1.65rem;
+    padding-top: 1.65rem;
+  }
+
+  .modern-resume .modern-skills-grid,
+  .modern-resume .modern-meta-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.35rem;
+  }
+
+  .modern-resume .modern-role {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .modern-resume .modern-rail {
+    padding-inline: 1.15rem;
+  }
+
+  .modern-resume .modern-main {
+    padding-inline: 1.15rem;
+  }
+}

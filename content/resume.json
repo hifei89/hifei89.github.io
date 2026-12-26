@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "profile": {
+    "name": "沈飞宏",
+    "englishName": "Andre Shen"
+  },
+  "target": {
+    "headline": "Python 高级开发 / AI 应用工程",
+    "summary": "10 余年企业信息化、数据治理与运营经验，近年聚焦 Python 后端开发与 AI Agent 应用落地。熟悉 HCM 业务开发、数据建模与 ETL，具备复杂业务场景下的分析、协作与项目交付能力。",
+    "focus": ["Python 后端开发", "AI Agent 应用", "数据治理与建模"]
+  },
+  "socials": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/feiandre"
+    },
+    {
+      "id": "zhihu",
+      "label": "知乎",
+      "url": "https://www.zhihu.com/people/fei1989"
+    }
+  ],
+  "experience": [
+    {
+      "id": "inspur-hcm-2023",
+      "company": "浪潮集团（浪潮通软）",
+      "companyUrl": "https://www.inspur.com/",
+      "role": "高级开发工程师 · 浪潮海岳 HCM",
+      "start": "2023-02",
+      "end": null,
+      "current": true,
+      "highlights": [
+        "负责浪潮海岳 HCM 人力资源产品的后台业务逻辑开发与功能维护，产品覆盖 2000+ 企业客户及 50+ 国央企客户。",
+        "参与人工智能应用开发，利用现有 AI 模型构建智能 Agent，探索模型能力与 HCM 业务场景的结合。",
+        "日常工作使用 Python、Tornado、SQLAlchemy、SQL、Redis 等技术栈，参与敏捷迭代与 Pipeline 交付。"
+      ],
+      "skills": ["Python", "Tornado", "SQLAlchemy", "SQL", "Redis", "MySQL", "JavaScript", "Linux", "Shell", "AI Agent"]
+    },
+    {
+      "id": "huawei-data-2022",
+      "company": "华为（签约软通）",
+      "companyUrl": "https://www.huawei.com/cn/",
+      "role": "数据治理与数据建模 · 高级开发工程师",
+      "start": "2022-02",
+      "end": "2023-02",
+      "current": false,
+      "highlights": [
+        "面向煤矿行业数据采集、整合与治理场景，参与数据接入与治理方案建设，支撑数据统一管理及标准化访问。",
+        "参与约 40 个业务系统的实时与非实时数据 ETL，实时数据峰值约 5 万条/秒，数据按场景接入数据湖、时序数据库、关系型数据库与实时消息队列。",
+        "基于数据湖参与煤矿行业数据模型建设，推进主数据、元数据与数据字典规范化，并通过标准 API 对外提供数据服务。"
+      ],
+      "skills": ["Python", "ETL", "数据治理", "数据建模", "openGauss", "PostgreSQL", "MySQL", "Linux", "JavaScript", "自动化测试"]
+    },
+    {
+      "id": "pansoft-data-2020",
+      "company": "普联软件",
+      "companyUrl": "https://www.pansoft.com/",
+      "role": "数据建模及数据分析工程师",
+      "start": "2020-08",
+      "end": "2022-02",
+      "current": false,
+      "highlights": [
+        "负责客户数据项目的整体规划、进度与交付管理，参与万达电影院线财务模型及指标数据分析项目（10 亿级数据处理量级）、中建集团人力薪酬报表项目。",
+        "使用 SQL 构建数据模型，参与 ODS → RES → IDX 指标体系建设与模型实施，负责维度管理、指标运营监控及分析报告模板编排。",
+        "结合 Excel、VBA 与办公自动化工具完成数据分析、报表开发和流程提效。"
+      ],
+      "skills": ["SQL", "数据建模", "指标建设", "ETL", "Oracle", "MySQL", "Excel", "VBA", "Java"]
+    },
+    {
+      "id": "inspur-cloud-2015",
+      "company": "浪潮云（浪潮集团）",
+      "companyUrl": "https://www.inspur.com/",
+      "role": "数据分析运营",
+      "start": "2015-05",
+      "end": "2020-08",
+      "current": false,
+      "highlights": [
+        "负责浪潮云运营数据管理、报表揭示与经营分析，使用 Python（Requests、bs4、Scrapy）开展网络数据采集和处理自动化。",
+        "开展市场调研与竞争分析，参与渠道政策制定、渠道运营、业绩核算与收益管理。",
+        "参与运营管理制度建设、流程优化、合同与协议评审及市场运营管理，并使用 Excel、VBA 支持数据处理与报表自动化。"
+      ],
+      "skills": ["Python", "Requests", "bs4", "Scrapy", "Excel", "VBA", "MySQL", "Linux", "数据分析"]
+    },
+    {
+      "id": "sdlg-export-2011",
+      "company": "山东临工",
+      "companyUrl": "https://www.sdlg.cn/",
+      "role": "驻外经理 · 俄罗斯区域",
+      "start": "2011-09",
+      "end": "2015-03",
+      "current": false,
+      "highlights": [
+        "负责俄罗斯区域市场开发、市场调研、渠道维护及品牌推广活动，驻俄罗斯出差近两年。",
+        "参与合同签订、订单执行、货物发运、回款与风险控制，区域年销售额达 9000 余万元。"
+      ],
+      "skills": ["国际贸易", "渠道管理", "合同管理", "风险管理", "英语"]
+    }
+  ],
+  "education": [
+    {
+      "id": "mooc-finance-2017",
+      "kind": "course",
+      "institution": "学堂在线",
+      "credential": "财务分析与决策（获证书）",
+      "startYear": 2017,
+      "endYear": 2020
+    },
+    {
+      "id": "mooc-r-2014",
+      "kind": "course",
+      "institution": "学堂在线",
+      "credential": "R 语言数据分析（获证书）",
+      "startYear": 2014,
+      "endYear": 2015
+    },
+    {
+      "id": "qdu-linguistics-2007",
+      "kind": "degree",
+      "institution": "青岛科技大学",
+      "credential": "语言学 · 全日制本科",
+      "startYear": 2007,
+      "endYear": 2011,
+      "details": "主修语言学及计算机、管理、贸易相关课程；持续通过慕课学习机器学习、数据挖掘、数据建模等方向。"
+    }
+  ],
+  "skills": [
+    {
+      "id": "python-backend",
+      "label": "Python 与后端",
+      "items": ["Python", "Tornado", "SQLAlchemy", "SQL", "Redis", "MySQL", "Linux", "Shell", "JavaScript"]
+    },
+    {
+      "id": "data-governance",
+      "label": "数据与治理",
+      "items": ["ETL", "数据治理", "数据建模", "数据分析", "数据挖掘", "指标建设", "openGauss", "PostgreSQL", "Oracle", "Excel", "VBA"]
+    },
+    {
+      "id": "ai-delivery",
+      "label": "AI 与交付",
+      "items": ["AI Agent", "Docker", "Pipeline", "敏捷开发", "项目管理"]
+    },
+    {
+      "id": "other-capabilities",
+      "label": "其他能力",
+      "items": ["团队管理", "流程管理", "合同与风险管理", "办公自动化", "Rust（了解）", "Java（基础）", "Go（基础）"]
+    }
+  ],
+  "languages": [
+    {
+      "name": "英语",
+      "level": "大学英语六级（CET-6）"
+    }
+  ],
+  "interests": ["阅读与哲学", "电影与旅行", "AI 与编程", "数据建模", "区块链与量化投资", "管理与运营"]
+}
