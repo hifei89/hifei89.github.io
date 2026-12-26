@@ -18,9 +18,9 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
     env: {
-      VITE_SUPABASE_URL: process.env.VITE_SUPABASE_URL ?? 'http://127.0.0.1:59999',
+      VITE_SUPABASE_URL: process.env.E2E_SUPABASE_URL ?? 'http://127.0.0.1:59999',
       VITE_SUPABASE_PUBLISHABLE_KEY:
-        process.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? 'sb_publishable_test_only_not_a_real_key',
+        process.env.E2E_SUPABASE_PUBLISHABLE_KEY ?? 'sb_publishable_test_only_not_a_real_key',
     },
   },
   projects: [

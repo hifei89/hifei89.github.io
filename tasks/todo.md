@@ -310,14 +310,14 @@ Plan: `tasks/plan.md`
 **Description:** Add a minimal Pages workflow using built-in GitHub tokens and public Supabase build variables, ensure build/test/scan gates run, and document environment setup and local Supabase commands. Keep Edge Function deployment outside the static workflow.
 
 **Acceptance criteria:**
-- [ ] Workflow triggers on main push/manual dispatch, installs locked deps, runs checks/build/scan, uploads Pages artifact, deploys with least permissions.
-- [ ] No secret key or GitHub PAT is in workflow, repo variables, or build environment.
-- [ ] README lists where public env vars are configured, where real sensitive values are entered, where server keys live, and how to roll back.
-- [ ] Workflow syntax/lint passes; if repository remote is available, a deployment is verified; otherwise the exact pending owner step is recorded.
+- [x] Workflow triggers on main push/manual dispatch, installs locked deps, runs checks/build/scan, uploads Pages artifact, deploys with least permissions.
+- [x] No secret key or GitHub PAT is in workflow, repo variables, or build environment.
+- [x] README lists where public env vars are configured, where real sensitive values are entered, where server keys live, and how to roll back.
+- [x] Workflow syntax/lint passes; if repository remote is available, a deployment is verified; otherwise the exact pending owner step is recorded.
 
 **Verification:**
-- [ ] `pnpm build`, `pnpm validate:content`, `pnpm test`, `pnpm test:e2e`, `pnpm scan:dist`
-- [ ] Workflow syntax check (`actionlint` if available) or GitHub Actions parse
+- [x] `pnpm build`, `pnpm validate:content`, `pnpm test`, `pnpm test:e2e`, `pnpm scan:dist`
+- [x] Workflow syntax check (`actionlint` if available) or GitHub Actions parse
 - [ ] Live/preview smoke if credentials/permissions allow; otherwise explicitly mark unverified
 
 **Dependencies:** Task 13

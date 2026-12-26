@@ -1,3 +1,151 @@
-个人简历网页版。
+# 沈飞宏的个人简历站
 
-基于Bootstrap3.0
+基于 Vue 3、Vite 与 TypeScript 的单页静态简历。站点继续由 GitHub Pages 托管，不依赖自建服务器；公开简历内容来自仓库文件，站点级外观设置和敏感联系方式由 Supabase 提供。
+
+## 功能
+
+- 经典、现代、极简 3 套风格，每套支持亮色与暗色模式。
+- 访客选择保存在自己的浏览器 `localStorage`；未选择时使用 Supabase 中的站点默认值。
+- 公开简历正文是 `content/resume.json`，构建时经过 Zod 校验。
+- 邮箱、手机号与薪资只保存在 Supabase 受保护的 `resume_private` schema；公开页面通过 `public-sensitive` Edge Function 获取。
+- 敏感字段支持按字段配置 `show / mask / hide`，过滤与打码只在服务端完成；前端打码不作为保密手段。
+- V1 只有公开阅读与外观切换；在线编辑、管理员登录与 GitHub 写入留到 V2。
+
+完整决定见 [V1 规格](spec/SPEC-vue-supabase-v1.md)，安全说明见 [SECURITY](docs/SECURITY.md)。
+
+## 本地开发
+
+前置要求：Node.js `>=24.12.0`、pnpm `11.21.0`。本地 Supabase 验证还需要 Docker。
+
+```bash
+pnpm install --frozen-lockfile
+cp .env.example .env.local
+pnpm dev
+```
+
+`.env.local` 只填写浏览器可以公开看到的 Supabase 配置：
+
+```dotenv
+VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your_public_key
+```
+
+不配置这两个变量时，页面使用内置默认主题并隐藏敏感字段，仍可查看公开简历。不要把 Supabase secret/service-role key、GitHub PAT 或真实联系方式写入任何 `VITE_*` 变量或提交到仓库。
+
+### 使用本地 Supabase
+
+```bash
+pnpm exec supabase start
+pnpm exec supabase db reset
+```
+
+`supabase status` 会输出本地 API URL 与 publishable key。把这两个公开值填入 `.env.local` 即可本地联调；本地密钥是 Supabase 的固定开发默认值，不能用于生产。
+
+敏感数据表默认没有数据。需要测试显示效果时，按 [SECURITY](docs/SECURITY.md) 的说明向**本地**数据库录入占位数据，或者直接运行集成测试脚本。
+
+## 常用命令
+
+| 命令 | 用途 |
+|---|---|
+| `pnpm dev` | 启动 Vite 开发服务器 |
+| `pnpm validate:content` | 校验 `content/resume.json` 的结构与公开内容约束 |
+| `pnpm lint` | ESLint，零警告通过 |
+| `pnpm typecheck` | `vue-tsc` 类型检查 |
+| `pnpm test` | Vitest 单元测试（主题解析、内容 schema、敏感策略、扫描规则等） |
+| `pnpm test:e2e` | Playwright 浏览器测试；默认使用本地测试替身，不访问真实 Supabase |
+| `pnpm build` | 类型检查并生成 `dist/` |
+| `pnpm preview` | 预览生产构建 |
+| `pnpm scan:dist` | 扫描公开产物中的凭证模式与禁止值 |
+| `pnpm test:supabase:settings` | 本地验证设置表 RLS 与读写权限 |
+| `pnpm test:supabase:sensitive` | 本地验证受保护表权限与只读桥接函数 |
+| `pnpm test:supabase:function` | 本地调用 `public-sensitive`，验证三种状态、CORS 与失败关闭 |
+| `pnpm audit --audit-level high` | 依赖漏洞审计 |
+
+每次提交前至少运行：`pnpm validate:content && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm scan:dist`。改动主题或交互后还要运行 `pnpm test:e2e`。
+
+`pnpm test:e2e` 的默认 Supabase URL 是一个本地占位地址，并由 Playwright 路由模拟设置与敏感数据。需要针对真实本地函数跑浏览器联调时，用 `E2E_SUPABASE_URL`、`E2E_SUPABASE_PUBLISHABLE_KEY` 指定，并先启动 Supabase。
+
+## 仓库结构
+
+```text
+content/resume.json                 公开简历正文
+src/content/                        Zod schema 与加载
+src/themes/{classic,modern,minimal}/ 三套布局与对应样式
+src/components/                     主题切换、联系方式、日期等共享组件
+src/lib/                            Supabase、设置、偏好、敏感数据客户端
+supabase/migrations/                设置表、受保护表、权限与只读桥接
+supabase/functions/public-sensitive/ 公开读取的 Edge Function
+scripts/                            内容校验、伪产物扫描与本地集成测试
+tests/unit/、tests/e2e/             单元与浏览器测试
+.github/workflows/deploy.yml        GitHub Actions 质量门禁与 Pages 部署
+docs/SECURITY.md                    秘密与敏感字段边界、录入说明
+spec/、tasks/                       规格、计划与验证记录
+```
+
+## 修改简历
+
+公开文案在 `content/resume.json` 中编辑。每段工作经历必须有稳定 `id`；修改后运行 `pnpm validate:content`。公开文件不接受邮箱、手机号、薪资或未知字段，校验会失败。
+
+站点设置由站主在 Supabase 控制台修改 `public.site_settings` 的单行记录：
+
+- `default_theme`：`classic | modern | minimal`
+- `default_color_mode`：`light | dark`
+- `enabled_themes`：启用的主题数组
+- `email_visibility`、`phone_visibility`、`salary_visibility`：`show | mask | hide`
+
+设置可即时修改，刷新后生效，无需重新构建。访客手动选择过主题时，其本地选择优先；若该主题被停用则回退到站点默认主题。
+
+真实联系方式与薪资按 [SECURITY](docs/SECURITY.md) 在 Supabase 控制台录入，不要提交到 Git。
+
+## 部署
+
+### 1. 配置 Supabase
+
+在 GitHub 仓库的 **Settings → Secrets and variables → Actions → Variables** 配置：
+
+| Variable | 值 |
+|---|---|
+| `VITE_SUPABASE_URL` | Supabase 项目 URL（公开） |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key（公开） |
+
+不要在这里配置 secret/service-role key 或 GitHub PAT。V1 静态构建不使用它们。
+
+在已登录 Supabase CLI 的机器上，把迁移与函数部署到站主的真实项目（将 `<project-ref>` 替换为项目引用）：
+
+```bash
+pnpm exec supabase login
+pnpm exec supabase link --project-ref <project-ref>
+pnpm exec supabase db push
+pnpm exec supabase functions deploy public-sensitive --no-verify-jwt
+```
+
+Edge Function 使用 Supabase 运行环境提供的服务端凭据读取设置与受保护表；不要把该凭据放进前端或 GitHub Actions。首次数据录入与占位符说明见 [SECURITY](docs/SECURITY.md)。
+
+### 2. 开启 GitHub Pages
+
+在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。`.github/workflows/deploy.yml` 在推送到 `main` 或手动触发时执行：
+
+1. 安装锁定依赖；
+2. 校验内容、lint、类型、单元测试、浏览器测试；
+3. 构建并执行 `scan-dist` 与依赖审计；
+4. 上传 Pages artifact 并用 GitHub 内置 OIDC 部署。
+
+Pull Request 只运行质量门禁，不部署；部署 job 仅允许来自 `main` 的事件。`VITE_SUPABASE_*` 的构建配置只对质量 job 的构建步骤暴露，Edge Function 的部署不在静态工作流中执行。
+
+### 3. 回滚
+
+- 代码/主题回滚：对 `main` 执行一次回滚提交或 `git revert`，工作流重新部署上一版本。
+- 外观/可见性回滚：在 Supabase 控制台把 `site_settings` 改回上一组值，下一次页面加载生效。
+- 函数回滚：用上一个提交重新部署 `public-sensitive`，并在 Supabase 控制台确认 `site_settings` 仍为期望值。
+
+## 已知边界
+
+- 当前仓库的旧提交历史里仍保留早期版本的手机号、邮箱与薪资文本。新版本、新提交与公开构建不包含它们，但旧历史不会自动被清除；如要清理，应另立历史重写与副本清理任务。
+- Supabase 托管/本地网关可能为 Edge Function 附加通配 CORS 响应头；应用仍拒绝白名单外 Origin 的 GET，但 CORS 不作为保密边界。真正的边界是受保护表、仅 `service_role` 可执行的读取桥与服务端过滤。
+- 一旦某字段配置为 `show`，它就是公开信息；之后再改为 `hide` 不能收回已被复制的内容。
+- V1 没有在线编辑、管理员登录或 GitHub 写入；不要在前端放置任何仓库写 token。
+- 卡片式截图与页面仅用于本人简历展示；旧 Pillar 模板资产已从当前版本移除。
+
+## 许可与归属
+
+旧 Pillar 模板仅存在于历史提交中，新版界面、组件和主题为本次升级重写。若复用旧模板文件，请先核对原模板的 CC BY 3.0 署名要求。
