@@ -237,15 +237,15 @@ Plan: `tasks/plan.md`
 **Description:** Add a migration for `resume_private.sensitive_content` with a single row JSONB payload, updated_at, RLS/default-deny, explicit revoke from anon/authenticated, and only required grants for server-side access. Keep the schema out of PostgREST exposure. Document how the owner inserts real values in the dashboard; seed/tests use fake data only.
 
 **Acceptance criteria:**
-- [ ] Migration applies on fresh local/test Supabase and creates the protected schema/table.
-- [ ] anon and authenticated cannot SELECT/INSERT/UPDATE/DELETE the table or schema via PostgREST/API.
-- [ ] Trusted server role/Edge runtime can read the payload; invalid-row handling is documented.
-- [ ] No real phone, email or salary appears in migration, seed, docs, or tests.
+- [x] Migration applies on fresh local/test Supabase and creates the protected schema/table.
+- [x] anon and authenticated cannot SELECT/INSERT/UPDATE/DELETE the table or schema via PostgREST/API.
+- [x] Trusted server role/Edge runtime can read the payload; invalid-row handling is documented.
+- [x] No real phone, email or salary appears in migration, seed, docs, or tests.
 
 **Verification:**
-- [ ] Local Supabase reset + DB/API permission checks with publishable key
-- [ ] `pnpm test` and existing tests pass
-- [ ] Static grep of migration/seed for real sensitive values (none)
+- [x] Local Supabase reset + DB/API permission checks with publishable key
+- [x] `pnpm test` and existing tests pass
+- [x] Static grep of migration/seed for real sensitive values (none)
 
 **Dependencies:** Task 9
 
