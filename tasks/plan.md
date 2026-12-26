@@ -71,13 +71,13 @@ Source spec: `spec/SPEC-vue-supabase-v1.md`
 
 - [x] Task 14: 添加 GitHub Actions Pages 部署工作流与环境文档
 - [x] Task 15: 清理旧模板资产并完善 README/运维说明
-- [ ] Task 16: 执行最终验证矩阵、记录未完成的外部配置并关闭 V1
+- [x] Task 16: 执行最终验证矩阵、记录未完成的外部配置并关闭 V1
 
 ### Checkpoint E — Complete
 
-- [ ] 规格第 10 节的全部成功标准有可复核证据
-- [ ] 真实线上/预览验证结果与未验证项被明确区分
-- [ ] 工作区无未提交改动，V2 仍明确处于未实现边界
+- [x] 规格第 10 节的全部成功标准有可复核证据
+- [x] 真实线上/预览验证结果与未验证项被明确区分
+- [x] 工作区无未提交改动，V2 仍明确处于未实现边界
 
 ## Verification Matrix
 

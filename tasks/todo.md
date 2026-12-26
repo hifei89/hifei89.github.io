@@ -352,18 +352,18 @@ Plan: `tasks/plan.md`
 **Description:** Run the complete verified matrix against the final tree, inspect screenshots and security outputs, confirm definition of done, and record any real-account steps still pending. Do not implement V2 features.
 
 **Acceptance criteria:**
-- [ ] All success criteria in spec Section 10 are marked verified with evidence, or an explicit unverified owner-side item is recorded.
-- [ ] Checkpoint outputs and final state recorded in task list and spec.
-- [ ] Working tree clean after final commit (or uncommitted files explicitly reported).
-- [ ] No V2 editing/authentication endpoint or UI exposed.
+- [x] All success criteria in spec Section 10 are marked verified with evidence, or an explicit unverified owner-side item is recorded.
+- [x] Checkpoint outputs and final state recorded in task list and spec.
+- [x] Working tree clean after final commit (or uncommitted files explicitly reported).
+- [x] No V2 editing/authentication endpoint or UI exposed.
 
 **Verification:**
-- [ ] `pnpm install --frozen-lockfile`
-- [ ] `pnpm validate:content`, `pnpm typecheck`, `pnpm lint`, `pnpm test`
-- [ ] `pnpm test:e2e`
-- [ ] `pnpm build`, `pnpm scan:dist`
-- [ ] Local Supabase RLS/Edge tests
-- [ ] Production/preview smoke if available
+- [x] `pnpm install --frozen-lockfile`
+- [x] `pnpm validate:content`, `pnpm typecheck`, `pnpm lint`, `pnpm test` — 54 tests passed
+- [x] `pnpm test:e2e` — 89 tests passed
+- [x] `pnpm build`, `pnpm scan:dist` — passed; scan also rejected an injected forbidden canary
+- [x] Local Supabase RLS/Edge tests — settings RLS, sensitive RLS, Edge Function integration all passed after clean `db reset`
+- [ ] Production/preview smoke — pending owner: branch is local (`feature/vue-supabase-v1`), remote `main` still points at `8b8c2af`; owner must configure real Supabase project/Actions variables and merge/deploy using `README`
 
 **Dependencies:** Task 15
 
@@ -373,6 +373,6 @@ Plan: `tasks/plan.md`
 
 ## Checkpoint: Complete
 
-- [ ] All checkboxes above are checked or explicitly marked blocked with reason.
-- [ ] Spec success criteria verified.
-- [ ] V1 deliverable reviewed before V2 planning starts.
+- [x] All checkboxes above are checked or explicitly marked blocked with reason.
+- [x] Spec success criteria verified.
+- [x] V1 deliverable reviewed before V2 planning starts.
