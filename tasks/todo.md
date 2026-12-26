@@ -119,16 +119,16 @@ Plan: `tasks/plan.md`
 **Description:** Wire the resolver into the app, apply `data-theme`/`data-color-mode` and color-scheme, add accessible theme and color-mode buttons, complete Classic light/dark tokens, and install the pre-Vue inline boot script to avoid a visible theme flash. Use built-in defaults until Task 10 connects Supabase.
 
 **Acceptance criteria:**
-- [ ] Classic renders both light and dark with AA text contrast.
-- [ ] Theme and mode buttons are real buttons, keyboard-operable, have accessible labels and pressed state; switching is immediate.
-- [ ] Refresh preserves visitor choice; stored choice is only localStorage.
-- [ ] No uncaught errors when localStorage is unavailable; initial theme applies before content appears.
+- [x] Classic renders both light and dark with AA text contrast.
+- [x] Theme and mode buttons are real buttons, keyboard-operable, have accessible labels and pressed state; switching is immediate.
+- [x] Refresh preserves visitor choice; stored choice is only localStorage.
+- [x] No uncaught errors when localStorage is unavailable; initial theme applies before content appears.
 
 **Verification:**
-- [ ] `pnpm test`
-- [ ] `pnpm test:e2e -- tests/e2e/theme-switching.spec.ts`
-- [ ] `pnpm build`
-- [ ] axe-core scan + manual keyboard pass on Classic both modes
+- [x] `pnpm test`
+- [x] `pnpm test:e2e -- tests/e2e/theme-switching.spec.ts`
+- [x] `pnpm build`
+- [x] axe-core scan + manual keyboard pass on Classic both modes
 
 **Dependencies:** Task 5
 

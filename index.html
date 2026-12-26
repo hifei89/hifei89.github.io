@@ -6,6 +6,27 @@
     <meta name="description" content="沈飞宏的个人简历：Python 高级开发与 AI 应用工程。" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <title>沈飞宏 Andre Shen | 简历</title>
+    <script>
+      ;(() => {
+        const root = document.documentElement
+        let theme = 'classic'
+        let colorMode = 'light'
+        try {
+          const storedTheme = window.localStorage.getItem('resume.theme')
+          const storedColorMode = window.localStorage.getItem('resume.color-mode')
+          if (storedTheme === 'classic' || storedTheme === 'modern' || storedTheme === 'minimal') {
+            theme = storedTheme
+          }
+          if (storedColorMode === 'dark' || storedColorMode === 'light') {
+            colorMode = storedColorMode
+          }
+        } catch {
+          // Storage can be unavailable in privacy modes; built-in defaults still apply.
+        }
+        root.dataset.theme = theme
+        root.dataset.colorMode = colorMode
+      })()
+    </script>
   </head>
   <body>
     <div id="app"></div>

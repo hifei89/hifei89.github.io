@@ -46,7 +46,7 @@ test('keyboard focus reaches links with a visible outline', async ({ page }) => 
 
   await page.keyboard.press('Tab')
 
-  const focused = await page.evaluate(() => {
+  const focusedControl = await page.evaluate(() => {
     const element = document.activeElement
     return {
       tag: element?.tagName,
@@ -55,7 +55,19 @@ test('keyboard focus reaches links with a visible outline', async ({ page }) => 
     }
   })
 
-  expect(focused.tag).toBe('A')
-  expect(focused.text).toContain('GitHub')
-  expect(focused.outline).not.toBe('none')
+  expect(focusedControl.tag).toBe('BUTTON')
+  expect(focusedControl.text).toContain('经典')
+  expect(focusedControl.outline).not.toBe('none')
+
+  for (let step = 0; step < 3; step += 1) {
+    await page.keyboard.press('Tab')
+  }
+
+  const focusedLink = await page.evaluate(() => ({
+    tag: document.activeElement?.tagName,
+    text: document.activeElement?.textContent?.trim(),
+  }))
+
+  expect(focusedLink.tag).toBe('A')
+  expect(focusedLink.text).toContain('GitHub')
 })
