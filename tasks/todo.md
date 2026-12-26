@@ -99,14 +99,14 @@ Plan: `tasks/plan.md`
 **Description:** Add framework-light theme metadata, valid IDs, localStorage preference read/write with validation, and the resolver that chooses saved preference or allowed default. Keep layout components out of the pure resolver.
 
 **Acceptance criteria:**
-- [ ] Supported IDs are exactly `classic`, `modern`, `minimal`, and color modes `light`, `dark`.
-- [ ] Saved theme/mode persist; corrupted or unknown storage values are ignored and cleared or overwritten safely.
-- [ ] Disabled saved theme falls back according to the spec; invalid settings fall back deterministically.
-- [ ] Tests cover default, saved, disabled, invalid, storage-error/failure cases.
+- [x] Supported IDs are exactly `classic`, `modern`, `minimal`, and color modes `light`, `dark`.
+- [x] Saved theme/mode persist; corrupted or unknown storage values are ignored and cleared or overwritten safely.
+- [x] Disabled saved theme falls back according to the spec; invalid settings fall back deterministically.
+- [x] Tests cover default, saved, disabled, invalid, storage-error/failure cases.
 
 **Verification:**
-- [ ] `pnpm test -- tests/unit/theme-resolver.test.ts tests/unit/preferences.test.ts`
-- [ ] `pnpm typecheck`
+- [x] `pnpm test -- tests/unit/theme-resolver.test.ts tests/unit/preferences.test.ts`
+- [x] `pnpm typecheck`
 
 **Dependencies:** Task 4
 
