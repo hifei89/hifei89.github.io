@@ -47,13 +47,13 @@ Source spec: `spec/SPEC-vue-supabase-v1.md`
 ### Phase 3 — Supabase 公开设置
 
 - [x] Task 9: 建立 `site_settings` migration、RLS 与种子
-- [ ] Task 10: 前端读取 Supabase 设置并完成默认值/回退逻辑
+- [x] Task 10: 前端读取 Supabase 设置并完成默认值/回退逻辑
 
 ### Checkpoint C — 设置生效
 
-- [ ] 匿名可读设置、不可写；测试可用本地 Supabase 验证 RLS
-- [ ] 修改默认主题、默认明暗或停用主题后，下一次页面加载生效且无需重建
-- [ ] Supabase 不可用时使用安全内置默认值
+- [x] 匿名可读设置、不可写；测试可用本地 Supabase 验证 RLS
+- [x] 修改默认主题、默认明暗或停用主题后，下一次页面加载生效且无需重建
+- [x] Supabase 不可用时使用安全内置默认值
 
 ### Phase 4 — 受保护敏感数据
 

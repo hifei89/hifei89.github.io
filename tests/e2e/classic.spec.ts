@@ -2,6 +2,23 @@ import { expect, test } from '@playwright/test'
 
 const viewports = [320, 390, 768, 1440]
 
+test.beforeEach(async ({ page }) => {
+  await page.route('**/rest/v1/site_settings*', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        default_theme: 'classic',
+        default_color_mode: 'light',
+        enabled_themes: ['classic', 'modern', 'minimal'],
+        email_visibility: 'show',
+        phone_visibility: 'mask',
+        salary_visibility: 'hide',
+      }),
+    })
+  })
+})
+
 for (const width of viewports) {
   test(`classic resume renders without horizontal overflow at ${width}px`, async ({ page }) => {
     const errors: string[] = []

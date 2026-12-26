@@ -4,7 +4,9 @@ import { computed, ref, watch } from 'vue'
 import AppearanceControls from './components/AppearanceControls.vue'
 import { resume } from './content/loadResume'
 import { getBrowserStorage, readColorModePreference, readThemePreference, writeColorModePreference, writeThemePreference } from './lib/preferences'
-import { BUILT_IN_APPEARANCE_SETTINGS, normalizeAppearanceSettings, resolveAppearance } from './lib/themeResolver'
+import { DEFAULT_SITE_SETTINGS, loadSiteSettings, type SiteSettings } from './lib/settings'
+import { createSupabasePublicClient } from './lib/supabase'
+import { resolveAppearance } from './lib/themeResolver'
 import ClassicResume from './themes/classic/ClassicResume.vue'
 import MinimalResume from './themes/minimal/MinimalResume.vue'
 import ModernResume from './themes/modern/ModernResume.vue'
@@ -16,42 +18,43 @@ const themeComponents: Partial<Record<ThemeId, Component>> = {
   minimal: MinimalResume,
 }
 
-const implementedThemeIds = THEME_IDS.filter((themeId) => themeComponents[themeId] !== undefined)
 const storage = getBrowserStorage()
-const initialSettings = normalizeAppearanceSettings({
-  ...BUILT_IN_APPEARANCE_SETTINGS,
-  enabledThemes: implementedThemeIds,
-})
-const initialAppearance = resolveAppearance({
-  savedTheme: readThemePreference(storage),
-  savedColorMode: readColorModePreference(storage),
-  settings: initialSettings,
-})
-
-const selectedTheme = ref<ThemeId>(initialAppearance.theme)
-const selectedColorMode = ref<ColorMode>(initialAppearance.colorMode)
+const siteSettings = ref<SiteSettings>(DEFAULT_SITE_SETTINGS)
+const savedTheme = ref<ThemeId | null>(readThemePreference(storage))
+const savedColorMode = ref<ColorMode | null>(readColorModePreference(storage))
 const appearance = computed(() => resolveAppearance({
-  savedTheme: selectedTheme.value,
-  savedColorMode: selectedColorMode.value,
-  settings: initialSettings,
+  savedTheme: savedTheme.value,
+  savedColorMode: savedColorMode.value,
+  settings: siteSettings.value,
 }))
-const availableThemes = computed(() => THEME_DEFINITIONS.filter(
-  (theme) => appearance.value.settings.enabledThemes.includes(theme.id),
-))
+const availableThemes = computed(() => {
+  const implemented = THEME_IDS.filter((themeId) => themeComponents[themeId] !== undefined)
+  return THEME_DEFINITIONS.filter((theme) => (
+    appearance.value.settings.enabledThemes.includes(theme.id)
+    && implemented.includes(theme.id)
+  ))
+})
 const activeThemeComponent = computed<Component>(
   () => themeComponents[appearance.value.theme] ?? ClassicResume,
 )
+
+const supabase = createSupabasePublicClient()
+if (supabase) {
+  void loadSiteSettings(supabase).then((settings) => {
+    siteSettings.value = settings
+  })
+}
 
 function setTheme(theme: ThemeId) {
   if (!availableThemes.value.some((item) => item.id === theme)) {
     return
   }
-  selectedTheme.value = theme
+  savedTheme.value = theme
   writeThemePreference(theme, storage)
 }
 
 function setColorMode(colorMode: ColorMode) {
-  selectedColorMode.value = colorMode
+  savedColorMode.value = colorMode
   writeColorModePreference(colorMode, storage)
 }
 

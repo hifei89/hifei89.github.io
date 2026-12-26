@@ -209,16 +209,16 @@ Plan: `tasks/plan.md`
 **Description:** Add the publishable-key-only client, load and validate `site_settings`, connect it to the theme resolver, and handle loading/error/invalid states with safe built-in defaults. Add `.env.example` with placeholders and mock tests plus an optional live local Supabase check.
 
 **Acceptance criteria:**
-- [ ] Only VITE_SUPABASE_URL and publishable key are available to the client; no service/secret key name or value enters `src/` or `dist/`.
-- [ ] Valid Supabase settings determine default theme/mode and enabled theme controls without rebuilding; manual/local update then reload shows the effect.
-- [ ] If settings read fails, built-in safe defaults hold; saved visitor choice still has precedence when its theme is enabled.
-- [ ] Invalid settings are rejected/ignored according to resolver; disabled saved theme falls back.
+- [x] Only VITE_SUPABASE_URL and publishable key are available to the client; no service/secret key name or value enters `src/` or `dist/`.
+- [x] Valid Supabase settings determine default theme/mode and enabled theme controls without rebuilding; manual/local update then reload shows the effect.
+- [x] If settings read fails, built-in safe defaults hold; saved visitor choice still has precedence when its theme is enabled.
+- [x] Invalid settings are rejected/ignored according to resolver; disabled saved theme falls back.
 
 **Verification:**
-- [ ] `pnpm test -- tests/unit/settings*.test.ts`
-- [ ] `pnpm test:e2e -- tests/e2e/settings.spec.ts`
-- [ ] Local Supabase integration test / manual browser reload after changing settings
-- [ ] `pnpm build`
+- [x] `pnpm test -- tests/unit/settings*.test.ts`
+- [x] `pnpm test:e2e -- tests/e2e/settings.spec.ts`
+- [x] Local Supabase integration test / manual browser reload after changing settings
+- [x] `pnpm build`
 
 **Dependencies:** Task 8, Task 9
 
