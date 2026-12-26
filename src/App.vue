@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import AppearanceControls from './components/AppearanceControls.vue'
 import { resume } from './content/loadResume'
 import { getBrowserStorage, readColorModePreference, readThemePreference, writeColorModePreference, writeThemePreference } from './lib/preferences'
@@ -50,17 +50,39 @@ if (supabase) {
   })
 }
 
-function setTheme(theme: ThemeId) {
+// Keeps focus on the option that was just chosen without drawing the focus cue.
+// The cue returns once focus moves to another element, so Tab navigation stays visible.
+function focusQuietly(option: HTMLElement | null) {
+  if (!option) {
+    return
+  }
+  option.dataset.quietFocus = ''
+  option.addEventListener('blur', () => {
+    // Leaving the window also fires blur, but the option stays the active element
+    // and the browser focuses it again on return.
+    if (document.activeElement !== option) {
+      delete option.dataset.quietFocus
+    }
+  })
+  option.focus({ preventScroll: true })
+}
+
+async function setTheme(theme: ThemeId) {
   if (!availableThemes.value.some((item) => item.id === theme)) {
     return
   }
   savedTheme.value = theme
   writeThemePreference(theme, storage)
+
+  // The controls live inside each theme's header, so switching remounts them.
+  await nextTick()
+  focusQuietly(document.querySelector<HTMLElement>('.theme-switcher [aria-pressed="true"]'))
 }
 
 function setColorMode(colorMode: ColorMode) {
   savedColorMode.value = colorMode
   writeColorModePreference(colorMode, storage)
+  focusQuietly(document.activeElement?.closest<HTMLElement>('.appearance-option') ?? null)
 }
 
 watch(
@@ -76,18 +98,21 @@ watch(
 
 <template>
   <div class="app-shell">
-    <AppearanceControls
-      :themes="availableThemes"
-      :theme="appearance.theme"
-      :color-mode="appearance.colorMode"
-      @update:theme="setTheme"
-      @update:color-mode="setColorMode"
-    />
     <component
       :is="activeThemeComponent"
       :resume="resume"
       :sensitive="sensitive"
-    />
+    >
+      <template #appearance>
+        <AppearanceControls
+          :themes="availableThemes"
+          :theme="appearance.theme"
+          :color-mode="appearance.colorMode"
+          @update:theme="setTheme"
+          @update:color-mode="setColorMode"
+        />
+      </template>
+    </component>
   </div>
 </template>
 

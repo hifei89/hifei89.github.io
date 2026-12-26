@@ -17,91 +17,52 @@ const emit = defineEmits<{
 
 <template>
   <div
-    class="appearance-bar"
+    class="appearance-controls"
     role="region"
     aria-label="外观设置"
   >
+    <ThemeSwitcher
+      :themes="themes"
+      :model-value="theme"
+      @update:model-value="emit('update:theme', $event)"
+    />
     <span
-      class="appearance-bar__label"
+      class="appearance-controls__divider"
       aria-hidden="true"
-    >外观</span>
-    <div class="appearance-bar__controls">
-      <ThemeSwitcher
-        :themes="themes"
-        :model-value="theme"
-        @update:model-value="emit('update:theme', $event)"
-      />
-      <span
-        class="appearance-bar__divider"
-        aria-hidden="true"
-      />
-      <ColorModeToggle
-        :model-value="colorMode"
-        @update:model-value="emit('update:color-mode', $event)"
-      />
-    </div>
+    />
+    <ColorModeToggle
+      :model-value="colorMode"
+      @update:model-value="emit('update:color-mode', $event)"
+    />
   </div>
 </template>
 
 <style scoped>
-.appearance-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem 1rem;
-  width: min(calc(100% - 2.5rem), 70rem);
-  margin: 1.25rem auto;
-  padding: 0.42rem 0.5rem 0.42rem 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  background: var(--color-surface);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
-}
-
-.appearance-bar__label {
-  color: var(--color-text-muted);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  line-height: 1;
-}
-
-.appearance-bar__controls {
+.appearance-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem 0.75rem;
-  margin-left: auto;
 }
 
-.appearance-bar__divider {
+.appearance-controls__divider {
   width: 1px;
   height: 1.5rem;
-  background: var(--color-border);
+  background: color-mix(in srgb, var(--control-ink, var(--color-text-strong)) 12%, transparent);
 }
 
 @media (max-width: 640px) {
-  .appearance-bar {
-    width: calc(100% - 2rem);
-    padding: 0.42rem 0.45rem;
-  }
-
-  .appearance-bar__label {
-    display: none;
-  }
-
-  .appearance-bar__controls {
-    justify-content: space-between;
-    width: 100%;
+  .appearance-controls {
     gap: 0.4rem;
   }
 
-  .appearance-bar__divider {
+  .appearance-controls__divider {
     display: none;
   }
 }
 
 @media print {
-  .appearance-bar {
+  .appearance-controls {
     display: none;
   }
 }

@@ -65,37 +65,32 @@ test('profile image has descriptive alternative text', async ({ page }) => {
   await expect(page.getByRole('img', { name: '沈飞宏的职业照' })).toBeVisible()
 })
 
-test('keyboard focus reaches links with a visible outline', async ({ page }) => {
+test('keyboard focus is visible on the links and then the switches', async ({ page }) => {
   await page.goto('/')
 
-  await page.keyboard.press('Tab')
-
-  const focusedControl = await page.evaluate(() => {
+  const readFocus = () => page.evaluate(() => {
     const element = document.activeElement
+    const style = element ? getComputedStyle(element) : null
     return {
       tag: element?.tagName,
-      text: element?.textContent?.trim(),
-      outline: element ? getComputedStyle(element).outlineStyle : 'none',
+      text: element?.textContent?.trim() ?? '',
+      outline: style?.outlineStyle ?? 'none',
+      underline: style?.textDecorationLine ?? 'none',
     }
   })
 
-  expect(focusedControl.tag).toBe('BUTTON')
-  expect(focusedControl.text).toContain('经典')
-  expect(focusedControl.outline).not.toBe('none')
-
-  for (let step = 0; step < 6; step += 1) {
-    await page.keyboard.press('Tab')
-    const text = await page.evaluate(() => document.activeElement?.textContent ?? '')
-    if (text.includes('GitHub')) {
-      break
-    }
-  }
-
-  const focusedLink = await page.evaluate(() => ({
-    tag: document.activeElement?.tagName,
-    text: document.activeElement?.textContent?.trim(),
-  }))
-
+  await page.keyboard.press('Tab')
+  const focusedLink = await readFocus()
   expect(focusedLink.tag).toBe('A')
   expect(focusedLink.text).toContain('GitHub')
+  expect(focusedLink.outline).not.toBe('none')
+
+  await page.keyboard.press('Tab')
+  expect((await readFocus()).text).toContain('知乎')
+
+  await page.keyboard.press('Tab')
+  const focusedControl = await readFocus()
+  expect(focusedControl.tag).toBe('BUTTON')
+  expect(focusedControl.text).toContain('经典')
+  expect(focusedControl.underline).toBe('underline')
 })

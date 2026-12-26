@@ -78,6 +78,9 @@ const portraitUrl = '/images/profile.jpg'
           class="minimal-contacts"
           :contacts="sensitive.contacts"
         />
+        <div class="minimal-appearance">
+          <slot name="appearance" />
+        </div>
       </header>
 
       <main class="minimal-main">
@@ -274,7 +277,7 @@ const portraitUrl = '/images/profile.jpg'
 
         <footer class="minimal-footer">
           <p>{{ resume.profile.name }} · {{ resume.profile.englishName }}</p>
-          <a href="#resume-name">回到顶部</a>
+          <a href="#top">回到顶部</a>
         </footer>
       </main>
     </article>

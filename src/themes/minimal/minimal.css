@@ -20,6 +20,15 @@
   text-align: center;
 }
 
+.minimal-resume .minimal-appearance {
+  margin-top: 1.25rem;
+  font-family: var(--font-sans);
+}
+
+.minimal-resume .minimal-appearance .appearance-controls {
+  justify-content: center;
+}
+
 .minimal-resume .minimal-portrait {
   width: 5.2rem;
   height: 5.2rem;
@@ -27,8 +36,6 @@
   border: 1px solid var(--color-border);
   border-radius: 50%;
   object-fit: cover;
-  filter: grayscale(1);
-  box-shadow: 0 0 0 5px var(--color-surface-subtle);
 }
 
 .minimal-resume .minimal-kicker {

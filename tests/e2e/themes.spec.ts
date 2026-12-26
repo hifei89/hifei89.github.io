@@ -69,3 +69,21 @@ test('switches to Minimal while preserving color mode and persists both choices'
   await expect(root).toHaveAttribute('data-color-mode', 'light')
   await expect(root).toHaveAttribute('data-theme', 'minimal')
 })
+
+for (const theme of ['classic', 'modern', 'minimal']) {
+  for (const width of [390, 1440]) {
+    test(`${theme} back-to-top link returns to the very top every time at ${width}px`, async ({ page }) => {
+      await page.addInitScript((value) => localStorage.setItem('resume.theme', value), theme)
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/')
+
+      // The second pass covers the case where the URL hash is already set.
+      for (let pass = 0; pass < 2; pass += 1) {
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+        await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300)
+        await page.getByRole('link', { name: '回到顶部' }).click()
+        await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+      }
+    })
+  }
+}

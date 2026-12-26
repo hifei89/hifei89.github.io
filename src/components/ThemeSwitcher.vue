@@ -13,7 +13,7 @@ const emit = defineEmits<{
 
 <template>
   <div
-    class="appearance-options"
+    class="appearance-options theme-switcher"
     role="group"
     aria-label="风格主题"
   >

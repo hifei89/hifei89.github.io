@@ -64,28 +64,33 @@ const portraitUrl = '/images/profile.jpg'
             />
           </div>
 
-          <ul
-            v-if="resume.socials.length > 0"
-            class="resume-socials"
-            aria-label="社交主页"
-          >
-            <li
-              v-for="social in resume.socials"
-              :key="social.id"
+          <div class="resume-side">
+            <ul
+              v-if="resume.socials.length > 0"
+              class="resume-socials"
+              aria-label="社交主页"
             >
-              <a
-                :href="social.url"
-                target="_blank"
-                rel="noopener noreferrer"
+              <li
+                v-for="social in resume.socials"
+                :key="social.id"
               >
-                <span>{{ social.label }}</span>
-                <span
-                  class="resume-socials__arrow"
-                  aria-hidden="true"
-                >↗</span>
-              </a>
-            </li>
-          </ul>
+                <a
+                  :href="social.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{{ social.label }}</span>
+                  <span
+                    class="resume-socials__arrow"
+                    aria-hidden="true"
+                  >↗</span>
+                </a>
+              </li>
+            </ul>
+            <div class="resume-appearance">
+              <slot name="appearance" />
+            </div>
+          </div>
         </header>
 
         <div class="resume-layout">
@@ -292,7 +297,7 @@ const portraitUrl = '/images/profile.jpg'
 
         <footer class="resume-footer">
           <p>{{ resume.profile.name }} · {{ resume.profile.englishName }}</p>
-          <a href="#resume-name">回到顶部</a>
+          <a href="#top">回到顶部</a>
         </footer>
       </article>
     </div>
