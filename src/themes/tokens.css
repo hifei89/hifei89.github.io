@@ -77,3 +77,79 @@
 
   --shadow-sheet: 0 2px 4px rgb(0 0 0 / 22%), 0 30px 65px -32px rgb(0 0 0 / 75%);
 }
+
+:root[data-theme='modern'][data-color-mode='light'] {
+  color-scheme: light;
+
+  --color-page: #e5ede8;
+  --color-surface: #f8fbf8;
+  --color-surface-subtle: #edf4ef;
+  --color-text: #1f322c;
+  --color-text-strong: #10251e;
+  --color-text-muted: #4d655d;
+  --color-text-subtle: #5c726a;
+  --color-border: #cddbd3;
+  --color-divider: #dce7e1;
+  --color-accent: #2b7a62;
+  --color-accent-strong: #195f4b;
+  --color-link: #1a6654;
+  --color-link-hover: #0e4a3c;
+  --color-focus: #006bb3;
+  --color-selection-bg: #c6e6da;
+  --color-selection-text: #0b2a21;
+
+  --color-header-bg: #133a30;
+  --color-header-text: #f2f8f4;
+  --color-header-muted: #b8d1c7;
+  --color-header-accent: #9fe3c5;
+  --color-header-line: rgb(255 255 255 / 18%);
+  --color-focus-on-dark: #ffe0a3;
+
+  --tag-bg: #e4eee9;
+  --tag-text: #23463d;
+  --tag-border: #c5d9cf;
+  --tag-text-quiet: #36594d;
+  --timeline-line: #bad0c7;
+  --color-control-active-bg: #1e6652;
+  --color-control-active-text: #ffffff;
+
+  --shadow-sheet: 0 2px 4px rgb(18 49 39 / 6%), 0 30px 60px -36px rgb(18 49 39 / 46%);
+}
+
+:root[data-theme='modern'][data-color-mode='dark'] {
+  color-scheme: dark;
+
+  --color-page: #08130f;
+  --color-surface: #11211b;
+  --color-surface-subtle: #182d25;
+  --color-text: #dcebe4;
+  --color-text-strong: #f1faf6;
+  --color-text-muted: #a9c0b6;
+  --color-text-subtle: #89a59a;
+  --color-border: #29463b;
+  --color-divider: #213a31;
+  --color-accent: #70c8a7;
+  --color-accent-strong: #9ee3c6;
+  --color-link: #87d5b8;
+  --color-link-hover: #b6edda;
+  --color-focus: #ffd08a;
+  --color-selection-bg: #27483b;
+  --color-selection-text: #f1fbf6;
+
+  --color-header-bg: #0c1c17;
+  --color-header-text: #eff8f3;
+  --color-header-muted: #b7cec4;
+  --color-header-accent: #9fe3c5;
+  --color-header-line: rgb(255 255 255 / 14%);
+  --color-focus-on-dark: #ffd08a;
+
+  --tag-bg: #1c352c;
+  --tag-text: #d7e9e1;
+  --tag-border: #335548;
+  --tag-text-quiet: #bad4ca;
+  --timeline-line: #36584b;
+  --color-control-active-bg: #9ee3c6;
+  --color-control-active-text: #0c211b;
+
+  --shadow-sheet: 0 2px 4px rgb(0 0 0 / 24%), 0 30px 65px -32px rgb(0 0 0 / 78%);
+}

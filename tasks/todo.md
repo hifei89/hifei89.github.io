@@ -141,14 +141,14 @@ Plan: `tasks/plan.md`
 **Description:** Add the Modern layout as an independent theme component using shared content types/components where sensible and its own semantic tokens/layout. Wire it through the registry without touching Classic’s visual logic.
 
 **Acceptance criteria:**
-- [ ] Modern renders all resume sections in both light and dark.
-- [ ] Theme switching Classic ↔ Modern preserves mode; layout is responsive down to 320px with no overflow.
-- [ ] Text contrast, focus visibility and heading hierarchy pass automated and manual checks.
+- [x] Modern renders all resume sections in both light and dark.
+- [x] Theme switching Classic ↔ Modern preserves mode; layout is responsive down to 320px with no overflow.
+- [x] Text contrast, focus visibility and heading hierarchy pass automated and manual checks.
 
 **Verification:**
-- [ ] `pnpm typecheck`, `pnpm test`, `pnpm build`
-- [ ] `pnpm test:e2e -- tests/e2e/themes.spec.ts`
-- [ ] axe-core scan for Modern light/dark
+- [x] `pnpm typecheck`, `pnpm test`, `pnpm build`
+- [x] `pnpm test:e2e -- tests/e2e/themes.spec.ts`
+- [x] axe-core scan for Modern light/dark
 
 **Dependencies:** Task 6
 

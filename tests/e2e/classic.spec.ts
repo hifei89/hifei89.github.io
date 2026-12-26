@@ -59,8 +59,12 @@ test('keyboard focus reaches links with a visible outline', async ({ page }) => 
   expect(focusedControl.text).toContain('经典')
   expect(focusedControl.outline).not.toBe('none')
 
-  for (let step = 0; step < 3; step += 1) {
+  for (let step = 0; step < 6; step += 1) {
     await page.keyboard.press('Tab')
+    const text = await page.evaluate(() => document.activeElement?.textContent ?? '')
+    if (text.includes('GitHub')) {
+      break
+    }
   }
 
   const focusedLink = await page.evaluate(() => ({

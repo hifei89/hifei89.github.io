@@ -35,7 +35,7 @@ Source spec: `spec/SPEC-vue-supabase-v1.md`
 
 - [x] Task 5: 实现主题/偏好纯逻辑与单元测试
 - [x] Task 6: 接入主题切换、亮暗切换、本地持久化与首屏启动
-- [ ] Task 7: 实现现代主题（亮/暗）
+- [x] Task 7: 实现现代主题（亮/暗）
 - [ ] Task 8: 实现极简主题（亮/暗）并完成跨主题响应式与无障碍回归
 
 ### Checkpoint B — 三套风格可用
